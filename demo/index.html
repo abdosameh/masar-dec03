@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-skin="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوصلة القرار · نموذج تجريبي</title>
+<meta name="claude:search" content="Interactive bilingual demo of Decision Compass, an AI evidence platform for Egypt's Ministry of Finance: a guided six-step tour from a question and a source library, through an early-warning dashboard, estimates compared over time and costed scenarios, to an editable 11-part report in matching Arabic and English, with human approval and an audit log.">
+<script>try{var d=document.documentElement,l=localStorage.getItem('dcd-lang'),s=localStorage.getItem('dcd-skin');if(l==='en'){d.lang='en';d.dir='ltr'}if(s==='dark')d.dataset.skin='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{--paper:#F4F1EA;--card:#FFFDF9;--sand:#ECE5D6;--line:#E3DCCF;--ink:#0B1A2B;--body:#39475A;--muted:#5B6878;--gold:#E2A93B;--goldt:#8A5A0B;--golds:#F6E7C4;--blue:#3B6EA8;--bluet:#2F5C8F;--blues:#DCE6F2;--coral:#D9503A;--coralt:#B23A26;--corals:#F8DED8;--ok:#1C6F65;--oks:#D9EEEA;--guide:#0B1A2B;--sh:0 1px 2px rgba(11,26,43,.05),0 8px 24px rgba(11,26,43,.06);color-scheme:light}
+:root[data-skin=dark]{--paper:#0B1A2B;--card:#13283F;--sand:#1B3552;--line:#26466B;--ink:#F4EFE6;--body:#C4CFDC;--muted:#9DAEC2;--goldt:#E9B95A;--golds:#2E2A1E;--blue:#5F93D6;--bluet:#8DB5E6;--blues:#17314D;--coral:#E8664B;--coralt:#F29079;--corals:#3B2428;--ok:#4FC1B1;--oks:#15362F;--guide:#1B3552;--sh:none;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.65 'IBM Plex Sans Arabic',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html[lang=ar] .en,html[lang=en] .ar{display:none!important}
+h1,h2,h3{font-family:Alexandria,'IBM Plex Sans Arabic',sans-serif;margin:0;line-height:1.3;color:var(--ink);font-weight:700}
+h1{font-size:clamp(26px,2.6vw,34px)}h2{font-size:20px}h3{font-size:17px}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--bluet)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+:focus:not(:focus-visible){outline:none}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.num,.mono{font-family:Alexandria,sans-serif}
+
+/* app frame */
+.app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--line);position:relative;z-index:6}
+.brand{display:flex;align-items:center;gap:10px;border:0;background:none;padding:4px 6px;border-radius:12px;text-align:start}
+.brand:hover{background:var(--paper)}
+.logo{width:38px;height:38px;border-radius:11px;background:#0B1A2B;color:var(--gold);display:grid;place-items:center;flex:none}
+.brand b{display:block;font:700 17px/1.2 Alexandria,sans-serif}
+.brand small{display:block;font-size:12.5px;color:var(--muted);line-height:1.3}
+.mode{margin-inline:auto;display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--golds);color:var(--goldt);white-space:nowrap}
+.pill .ico{width:16px;height:16px}
+.pill.free{background:var(--blues);color:var(--bluet)}
+.lnk{border:0;background:none;color:var(--bluet);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;min-height:40px;white-space:nowrap}
+.lnk:hover{background:var(--paper)}
+.lnk .ico{width:16px;height:16px}
+.tools{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.mode+.tools{margin-inline-start:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}
+.seg button{border:0;background:none;color:var(--muted);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;min-height:34px;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.seg button .ico{width:16px;height:16px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.ib{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:inline-grid;place-items:center;color:var(--ink)}
+.ib:hover{border-color:var(--gold)}
+
+.body{display:grid;grid-template-columns:276px minmax(0,1fr);min-height:0}
+html.is-welcome .body{grid-template-columns:minmax(0,1fr)}
+html.is-welcome .steps{display:none}
+.steps{background:var(--card);border-inline-end:1px solid var(--line);padding:18px 14px 16px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.steps-h{font-size:13px;color:var(--muted);font-weight:700;padding:0 10px 10px}
+#snList{display:flex;flex-direction:column;gap:2px;position:relative}
+.sn{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;border:0;background:none;border-radius:14px;padding:10px;min-height:60px;position:relative}
+.sn:hover{background:var(--paper)}
+.sn .c{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 14px Alexandria,sans-serif;flex:none;background:var(--card);color:var(--muted);position:relative;z-index:1}
+.sn .c .ico{width:16px;height:16px;stroke-width:3}
+.sn:not(:last-child)::before{content:"";position:absolute;inset-inline-start:25px;top:44px;bottom:-14px;width:2px;background:var(--line)}
+.sn b{display:block;font-weight:700;font-size:15px;line-height:1.35}
+.sn small{display:block;font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px}
+.sn[aria-current=step]{background:var(--golds)}
+.sn[aria-current=step] .c{background:var(--gold);border-color:var(--gold);color:#0B1A2B}
+.sn.ok .c{background:var(--ok);border-color:var(--ok);color:#fff}
+.sn.ok[aria-current=step] .c{box-shadow:0 0 0 3px var(--gold)}
+.steps .foot{margin-top:auto;font-size:12.5px;line-height:1.55;color:var(--muted);padding:14px 10px 0;border-top:1px solid var(--line)}
+
+main{overflow:auto;position:relative}
+.view{max-width:1180px;margin:0 auto;padding:26px clamp(16px,3vw,36px) 48px;display:flex;flex-direction:column;gap:20px}
+.view[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.view:not([hidden]){animation:vin .35s ease both}@keyframes vin{from{opacity:0;transform:translateY(8px)}}}
+
+/* guide */
+.guide{max-width:1180px;margin:0 auto;padding:18px clamp(16px,3vw,36px) 0}
+@media (min-height:640px) and (min-width:761px){.guide{position:sticky;top:0;z-index:4;background:linear-gradient(var(--paper) calc(100% - 12px),transparent);padding-bottom:12px}}
+.guide[hidden]{display:none}
+.g-in{display:flex;gap:16px;align-items:flex-start;background:var(--guide);color:#F4EFE6;border-radius:18px;padding:16px 18px;border-inline-start:5px solid var(--gold)}
+.g-ic{width:40px;height:40px;border-radius:12px;background:var(--gold);color:#0B1A2B;display:grid;place-items:center;flex:none}
+.g-tx{flex:1;display:flex;flex-direction:column;gap:8px}
+.g-k{font-size:13px;font-weight:700;color:#E9B95A;letter-spacing:.2px}
+.g-see{font-size:15.5px;line-height:1.6;color:#E3E9F0}
+.g-try{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;font-size:15px}
+.g-try b{color:#F4EFE6}
+.g-try .tk0{width:20px;height:20px;border-radius:50%;border:2px dashed #E9B95A;flex:none;margin-top:2px}
+.g-try.ok{background:rgba(79,193,177,.16)}
+.g-try.ok .ico{color:#4FC1B1;stroke-width:3;margin-top:2px}
+.guide .term{color:#F4EFE6;text-decoration-color:#E9B95A}
+
+/* screen header */
+.sh{display:flex;flex-direction:column;gap:8px}
+.kick{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--goldt)}
+.kn{width:24px;height:24px;border-radius:50%;background:var(--golds);display:grid;place-items:center;font:700 12.5px Alexandria,sans-serif}
+.sh-r{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lead{color:var(--body);max-width:72ch;font-size:16.5px}
+.q{border:1px solid var(--line);background:var(--card);color:var(--bluet);font-weight:600;font-size:14px;border-radius:999px;padding:6px 14px;min-height:38px;display:inline-flex;align-items:center;gap:6px}
+.q .ico{width:16px;height:16px}
+html.tour .q{display:none}
+.pull{background:var(--blues);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--ink)}
+.pull[hidden]{display:none}
+.pull b{color:var(--bluet)}
+html.tour .pull{display:none}
+
+/* building blocks */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 18px;min-height:46px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--gold)}
+.btn.p{background:var(--gold);border-color:var(--gold);color:#0B1A2B}
+.btn.p:hover{filter:brightness(1.05)}
+.btn.lg{min-height:54px;padding:12px 22px;font-size:16px;border-radius:14px}
+.btn small{font-weight:600;font-size:12.5px;opacity:.8;background:rgba(11,26,43,.1);padding:2px 8px;border-radius:999px}
+.btn.ghost{background:none}
+.btn[disabled]{opacity:.5;cursor:default}
+.note{font-size:14px;color:var(--muted);line-height:1.6}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.st .ico{width:14px;height:14px;stroke-width:2.5}
+.st.r{color:var(--coralt);background:var(--corals)}
+.st.a{color:var(--goldt);background:var(--golds)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.tag.of{color:var(--ok);background:var(--oks)}
+.tag.un{color:var(--coralt);background:var(--corals)}
+.tag.il{color:var(--bluet);background:var(--blues)}
+.cite{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--bluet);font-size:12.5px;font-weight:700;padding:1px 9px 1px 8px;border-radius:999px;min-height:26px;vertical-align:middle;line-height:1.4;white-space:nowrap}
+.cite .ico{width:13px;height:13px}
+.cite:hover{border-color:var(--bluet);background:var(--blues)}
+.term{border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline dotted;text-decoration-color:var(--goldt);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help}
+.term:hover{color:var(--goldt)}
+.spot{position:relative;z-index:2;box-shadow:0 0 0 3px var(--gold),0 0 0 9px rgba(226,169,59,.28)!important}
+.spot::after{content:attr(data-hint);position:absolute;bottom:calc(100% + 10px);inset-inline-end:0;background:var(--gold);color:#0B1A2B;font:700 12.5px/1.2 'IBM Plex Sans Arabic',sans-serif;padding:6px 10px;border-radius:8px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.18);z-index:3}
+@media (prefers-reduced-motion:no-preference){.spot{animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 3px var(--gold),0 0 0 14px rgba(226,169,59,.06)}}}
+
+/* welcome */
+.welcome{padding-top:clamp(20px,4vw,48px)}
+.wl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+.wl-tx{display:flex;flex-direction:column;gap:18px}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--golds);color:var(--goldt)}
+.welcome h1{font-size:clamp(40px,5.2vw,64px);line-height:1.1}
+.wl-lead{font-size:clamp(17px,1.6vw,20px);line-height:1.6;color:var(--body);max-width:40em}
+.scn{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh)}
+.scn-i{width:40px;height:40px;border-radius:12px;background:var(--corals);color:var(--coralt);display:grid;place-items:center;flex:none}
+.scn b{display:block;font-size:15px;margin-bottom:2px}
+.scn p{font-size:15px;color:var(--body)}
+.wl-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.wl-steps li{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:6px 12px 6px 6px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+[dir=rtl] .wl-steps li{padding:6px 6px 6px 12px}
+.wl-steps li>.n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:700 12px Alexandria,sans-serif}
+.wl-cta{display:flex;flex-wrap:wrap;gap:12px}
+.fine{font-size:13.5px;color:var(--muted);max-width:56em}
+.wl-art{background:#0B1A2B;border-radius:28px;padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+:root[data-skin=dark] .wl-art{background:#071321;border:1px solid #1B3552}
+.wl-art::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(226,169,59,.25);inset-inline-end:-160px;top:-160px}
+.mk{background:#13283F;border:1px solid #26466B;border-radius:18px;padding:16px 18px;color:#F4EFE6;display:flex;flex-direction:column;gap:10px;position:relative}
+.mk-h{display:flex;align-items:center;gap:8px;font-size:13px;color:#B4C2D3}
+.mk-h .ico{width:16px;height:16px;color:#E2A93B}
+.mk-h .st,.mk-h .mk-l{margin-inline-start:auto}
+.mk-h .st.r{background:#3B2428;color:#F29079}
+.mk-l{font-size:12px;font-weight:700;background:#1B3552;color:#F4EFE6;padding:2px 9px;border-radius:999px}
+.dot{width:9px;height:9px;border-radius:50%;background:#E8664B;box-shadow:0 0 0 4px rgba(232,102,75,.2)}
+.mk-t{font:700 17px/1.35 Alexandria,sans-serif}
+.mk-v{display:flex;align-items:flex-end;gap:12px}
+.mk-v>span{display:flex;flex-direction:column}
+.mk-v small{font-size:12px;color:#9DAEC2}
+.mk-v b{font:700 26px/1.1 Alexandria,sans-serif}
+.mk-v b.r{color:#F29079}
+.mk-line{flex:1;height:4px;border-radius:2px;background:linear-gradient(to left,#E8664B,#5F93D6);margin-bottom:10px}
+[dir=ltr] .mk-line{background:linear-gradient(to right,#5F93D6,#E8664B)}
+.mk-big{display:flex;align-items:center;gap:14px}
+.mk-big b{font:700 52px/1 Alexandria,sans-serif;color:#E2A93B}
+.mk-big>span{font-size:13.5px;color:#C4CFDC;line-height:1.45}
+.mk-sign{display:flex;flex-wrap:wrap;gap:8px}
+.mk-sign>span{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:5px 12px;border-radius:999px;border:1px dashed #26466B;color:#9DAEC2}
+.mk-sign>span.ok{border:0;background:#15362F;color:#4FC1B1}
+.mk-sign .ico{width:14px;height:14px;stroke-width:3}
+
+/* step 1 */
+.hero{gap:16px;border-color:color-mix(in srgb,var(--coral) 35%,var(--line))}
+.h-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.when{font-size:13.5px;color:var(--muted)}
+.hero h2{font-size:22px}
+.h-vals{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.hv{background:var(--paper);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.hv small{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hv b{font:700 34px/1.1 Alexandria,sans-serif}
+.hv.m b{color:var(--coralt)}
+.hv.g{background:var(--corals);align-items:center;justify-content:center;text-align:center;padding:12px 18px}
+.hv.g b{font-size:22px;color:var(--coralt)}
+.dbl{position:relative;height:46px;margin:4px 6px 0}
+.dbl .tr{position:absolute;inset-inline:0;top:18px;height:2px;background:var(--line)}
+.dbl .seg2{position:absolute;top:16px;height:6px;border-radius:3px;inset-inline-start:var(--a);width:calc(var(--b) - var(--a));background:linear-gradient(to left,var(--coral),var(--blue))}
+[dir=ltr] .dbl .seg2{background:linear-gradient(to right,var(--blue),var(--coral))}
+.dbl .pt{position:absolute;top:10px;width:18px;height:18px;border-radius:50%;inset-inline-start:var(--x);margin-inline-start:-9px;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.dbl .pt.b{background:var(--blue)}.dbl .pt.m{background:var(--coral)}
+.dbl .ax{position:absolute;inset-inline:0;top:30px;display:flex;justify-content:space-between;font:500 12px Alexandria,sans-serif;color:var(--muted)}
+.h-cost{display:flex;gap:12px;align-items:flex-start;background:var(--golds);border-radius:14px;padding:12px 14px;font-size:15.5px}
+.h-cost .ico{color:var(--goldt);margin-top:3px}
+.h-note{font-size:14px;color:var(--muted)}
+.sub-h{font-size:15px;font-weight:700;color:var(--muted);margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.tile{padding:16px;gap:10px}
+.tile .lab{font-weight:700;font-size:15px}
+.tile .vals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile .vals div{background:var(--paper);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.tile .vals small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.tile .vals b{font:700 21px/1.2 Alexandria,sans-serif}
+.tile .cost{font-size:14px;color:var(--body);line-height:1.55}
+.signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.sig{flex-direction:row;align-items:flex-start;gap:12px;padding:16px}
+.sig .si{width:36px;height:36px;border-radius:10px;background:var(--golds);color:var(--goldt);display:grid;place-items:center;flex:none}
+.sig h3{font-size:15.5px;margin-bottom:4px}
+.sig p{font-size:14.5px;color:var(--body)}
+
+/* step 2 */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:42px;font-weight:600}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.strip{position:relative;height:96px;margin:8px 24px 0}
+.strip .tr{position:absolute;inset-inline:0;top:48px;height:3px;border-radius:2px;background:var(--line)}
+.strip.nc .tr{background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+.strip .d{position:absolute;top:40px;inset-inline-start:var(--x);margin-inline-start:-10px;width:20px;height:20px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.strip .dl{position:absolute;top:6px;inset-inline-start:var(--x);transform:translateX(50%);font:700 15px Alexandria,sans-serif;white-space:nowrap}
+[dir=ltr] .strip .dl{transform:translateX(-50%)}
+.strip .mkr{position:absolute;top:38px;inset-inline-start:var(--x);margin-inline-start:-1px;width:3px;height:24px;background:var(--coral);border-radius:2px}
+.strip .ml{position:absolute;top:66px;inset-inline-start:var(--x);transform:translateX(50%);font-size:12.5px;font-weight:700;color:var(--coralt);white-space:nowrap}
+[dir=ltr] .strip .ml{transform:translateX(-50%)}
+.c0{background:var(--gold)}.c1{background:var(--blue)}.c2{background:var(--ok)}
+.nc-cap{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--coralt)}
+.nc-cap .ico{width:16px;height:16px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:11px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--paper)}
+th:first-child{border-start-start-radius:10px}th:last-child{border-start-end-radius:10px}
+td .who{display:flex;align-items:center;gap:8px;font-weight:600}
+td .who i{width:12px;height:12px;border-radius:50%;flex:none}
+td b{font:700 17px Alexandria,sans-serif}
+caption{caption-side:bottom;text-align:start;font-size:13px;color:var(--muted);padding-top:10px}
+.spread{display:flex;gap:12px;align-items:flex-start;background:var(--golds);border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.7}
+.spread .ico{color:var(--goldt);margin-top:4px}
+
+/* step 3 */
+.calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.ctl{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;background:var(--paper)}
+.ctl label{font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ctl output{font:700 16px Alexandria,sans-serif;color:var(--goldt);background:var(--golds);padding:2px 10px;border-radius:999px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:#E2A93B;height:32px;margin:0;cursor:pointer}
+details.adv{border:1px dashed var(--line);border-radius:14px;padding:4px 12px}
+details.adv[open]{padding-bottom:12px}
+details.adv summary{cursor:pointer;font-weight:600;font-size:14.5px;padding:8px 0;color:var(--bluet);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+details.adv .ctl{background:none;padding:6px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--paper);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.kpi small{font-size:13px;color:var(--muted);font-weight:600}
+.kpi b{font:700 34px/1.15 Alexandria,sans-serif}
+.kpi span{font-size:13px;color:var(--body)}
+.kpi.hi{background:#0B1A2B;color:#F4EFE6}
+.kpi.hi b{color:#E2A93B}.kpi.hi small,.kpi.hi span{color:#C4CFDC}
+:root[data-skin=dark] .kpi.hi{background:#071321}
+.bg{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.bg-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.5px}
+.br{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.bt{position:relative;height:20px;background:var(--paper);border-radius:6px}
+.bt i{position:absolute;inset-block:0;inset-inline-start:var(--s,0);width:var(--w);background:var(--blue);border-radius:4px;min-width:2px}
+.br.full .bt i{background:none;border:2px dashed var(--blue)}
+.br.fx .bt i{background:var(--bluet)}
+.br.oil .bt i{background:repeating-linear-gradient(135deg,var(--muted) 0 4px,transparent 4px 8px);border:1px solid var(--muted)}
+.bv{font:700 15px Alexandria,sans-serif;text-align:end;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.bt i{transition:width .35s ease,inset-inline-start .35s ease}}
+
+/* step 4 */
+.mbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ok);background:var(--oks);padding:6px 12px;border-radius:999px}
+.chk .ico{width:16px;height:16px;stroke-width:2.6}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:14px}
+.ph{display:flex;flex-direction:column;gap:8px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.ph-k{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:600}
+.ph h2{font-size:22px}
+.ph dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;font-size:14.5px}
+.ph dt{color:var(--muted);font-weight:600}.ph dd{margin:0}
+.sec{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.sec.locked{border-color:var(--gold);background:color-mix(in srgb,var(--golds) 45%,transparent)}
+.sec header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.sec .acts{display:flex;gap:6px;flex-wrap:wrap}
+.sec .acts button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:4px 12px;font-size:13.5px;font-weight:600;min-height:36px}
+.sec .acts button .ico{width:15px;height:15px}
+.sec .acts button[disabled]{opacity:.45;cursor:default}
+.sec p{font-size:15.5px;line-height:1.8}
+.sec .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sec .cols p[dir=ltr]{text-align:left}
+.sec .cols p[dir=rtl]{text-align:right}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ok);font-weight:700}
+.badge .ico{width:14px;height:14px;stroke-width:2.6}
+
+/* step 5 */
+.chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:c}
+.ch{display:flex;gap:12px;align-items:flex-start;border:1px dashed var(--line);border-radius:14px;padding:14px}
+.ch .c{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 14px Alexandria,sans-serif;background:var(--paper);color:var(--muted);flex:none}
+.ch .c .ico{width:16px;height:16px;stroke-width:3}
+.ch b{display:block;font-size:15.5px}
+.ch small{display:block;font-size:13px;color:var(--muted)}
+.ch em{display:block;font-style:normal;font-size:13px;font-weight:700;margin-top:4px;color:var(--muted)}
+.ch.cur{border-style:solid;border-color:var(--gold);background:var(--golds)}
+.ch.cur .c{background:var(--gold);color:#0B1A2B}
+.ch.cur em{color:var(--goldt)}
+.ch.ok{border-style:solid;border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.ch.ok .c{background:var(--ok);color:#fff}
+.ch.ok em{color:var(--ok)}
+.win{display:flex;gap:12px;align-items:center;background:var(--oks);color:var(--ok);border-radius:14px;padding:14px 16px;font-weight:700;font-size:15.5px}
+.win[hidden]{display:none}
+.win .ico{stroke-width:3}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:11.5em minmax(0,1fr);gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);font-size:14.5px}
+.log li:last-child{border-bottom:0}
+.log time{color:var(--muted);font:500 13px/1.7 Alexandria,sans-serif}
+.log li.me{background:linear-gradient(to left,transparent,color-mix(in srgb,var(--golds) 70%,transparent));border-radius:8px}
+[dir=ltr] .log li.me{background:linear-gradient(to right,transparent,color-mix(in srgb,var(--golds) 70%,transparent))}
+.you{display:inline-block;font-size:11.5px;font-weight:700;color:var(--goldt);background:var(--golds);border-radius:999px;padding:0 8px;margin-inline-end:6px}
+
+/* done */
+.dn-hero{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.dn-ic{width:64px;height:64px;border-radius:20px;background:var(--ok);color:#fff;display:grid;place-items:center}
+.dn-ic .ico{width:34px;height:34px;stroke-width:2.6}
+.dn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.dn-grid .card b{font:700 30px/1.15 Alexandria,sans-serif;color:var(--ink)}
+.dn-grid .card>span{font-size:14.5px;color:var(--body)}
+.dn-grid .card small{font-size:13px;font-weight:700;color:var(--goldt)}
+.dn-cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* wizard */
+.wz{display:flex;align-items:center;gap:14px;padding:10px 18px;background:var(--card);border-top:1px solid var(--line);position:relative;z-index:5}
+.wz[hidden]{display:none}
+.wz-mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.dots{display:flex;gap:6px}
+.dots i{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.dots i.p{background:var(--muted)}
+.dots i.ok{background:var(--ok)}
+.dots i.c{background:var(--gold);width:40px}
+.wz-t{font-size:13.5px;font-weight:600;color:var(--muted)}
+.nb{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px;white-space:nowrap}
+.nb.p{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.nb.p.ready{background:var(--gold);border-color:var(--gold);color:#0B1A2B}
+@media (prefers-reduced-motion:no-preference){.nb.p.ready{animation:nudge 1.6s ease-in-out 2}@keyframes nudge{50%{box-shadow:0 0 0 8px rgba(226,169,59,.25)}}}
+.nb .ico{width:18px;height:18px}
+
+/* overlays */
+dialog{border:0;border-radius:20px;padding:0;width:min(600px,94vw);max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(7,19,33,.55)}
+.dlg{padding:22px;display:flex;flex-direction:column;gap:12px}
+.dlg-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dlg-k{font-size:13px;font-weight:700;color:var(--goldt);display:flex;align-items:center;gap:6px}
+.dlg h2{font-size:20px}
+.dlg .meta{font-size:14px;color:var(--body)}
+.dlg .acc{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dlg blockquote{margin:0;padding:12px 14px;background:var(--golds);border-inline-start:4px solid var(--gold);border-radius:10px;font-size:15.5px;line-height:1.7}
+.dlg blockquote small{display:block;font-size:12px;font-weight:700;color:var(--goldt);margin-bottom:4px}
+.dlg ul{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.x{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+#tip{position:fixed;z-index:40;width:min(340px,calc(100vw - 24px));background:#0B1A2B;color:#F4EFE6;border-radius:14px;padding:12px 14px;box-shadow:0 16px 40px rgba(0,0,0,.3);font-size:14.5px;line-height:1.6;border:1px solid #26466B}
+#tip[hidden]{display:none}
+#tip b{display:block;color:#E9B95A;font-size:14px;margin-bottom:2px}
+#toast{position:fixed;z-index:30;bottom:92px;left:50%;transform:translateX(-50%);background:#0B1A2B;color:#F4EFE6;border:1px solid #26466B;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:0 12px 30px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .25s}
+#toast.on{opacity:1}
+#toast .ico{width:16px;height:16px;color:#4FC1B1;stroke-width:3}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* responsive */
+/* step 1: question and sources */
+.ask{gap:14px}
+.qlab{font-weight:700;font-size:15px}
+.qrow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.qi{display:grid;place-items:center;width:48px;border-radius:12px;background:var(--paper);color:var(--muted);flex:none}
+.qrow input{flex:1 1 320px;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:500 16px 'IBM Plex Sans Arabic',sans-serif;padding:10px 14px}
+.qrow input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.tp{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px}
+.tp b{font-size:15px}
+.tp small{font-size:13px;color:var(--muted)}
+.tps{margin-top:auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--paper);color:var(--muted)}
+.tp.ready .tps{background:var(--oks);color:var(--ok)}
+.tp.deep .tps{background:var(--blues);color:var(--bluet)}
+.tps .ico{width:13px;height:13px;stroke-width:3}
+.tp[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tnote{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--blues);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.tnote[hidden]{display:none}
+.tnote>.ico{color:var(--bluet);flex:none}
+.tnote>span{flex:1 1 260px}
+.opts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.opt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ok-l{font-size:13.5px;color:var(--muted);font-weight:700}
+.fx-c{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.pipe ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.pipe li{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted);padding:8px 10px;border-radius:10px;background:var(--paper)}
+.pipe .pc{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 12.5px Alexandria,sans-serif;background:var(--card);border:1px solid var(--line);flex:none}
+.pipe .pc .ico{width:14px;height:14px;stroke-width:3}
+.pipe li.ok{color:var(--ink)}
+.pipe li.ok .pc{background:var(--ok);border-color:var(--ok);color:#fff}
+.pipe li.cur{color:var(--ink);font-weight:700;background:var(--golds)}
+.pipe li.cur .pc{background:var(--gold);border-color:var(--gold);color:#0B1A2B}
+.pdone{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--oks);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.pdone>.ico{color:var(--ok);stroke-width:2.6;flex:none}
+.pdone>span{flex:1 1 260px}
+.lib-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.lib-h>div{flex:1 1 320px}
+.lib-h h2{font-size:18px}
+.lib td b{font:600 15px/1.5 'IBM Plex Sans Arabic',sans-serif}
+.lib td small{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.how{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.how .ico{width:13px;height:13px}
+.how.au{background:var(--oks);color:var(--ok)}
+.how.up{background:var(--golds);color:var(--goldt)}
+.lib tr.upl td{background:color-mix(in srgb,var(--golds) 55%,transparent)}
+
+/* step 4: scenarios */
+.scen-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.scen-h h2{font-size:18px}
+.scn-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;border:1px solid var(--line);border-inline-start:5px solid var(--blue);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px}
+.sc b{font-size:15px}
+.sc small{font-size:13px;color:var(--muted)}
+.sc.adv{border-inline-start-color:var(--gold)}
+.sc.sev{border-inline-start-color:var(--coral)}
+.sc[aria-pressed=true]{background:var(--paper);outline:2px solid var(--ink);outline-offset:-1px}
+.sct td b{font-family:Alexandria,sans-serif}
+.sct tr.on td{background:var(--golds)}
+
+/* step 5: report */
+.rdash{gap:12px}
+.rd-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rd-h h2{font-size:17px;display:flex;align-items:center;gap:8px}
+.rd-h h2 .ico{color:var(--goldt)}
+.rd-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rk{background:var(--paper);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.rk small{font-size:13px;color:var(--muted);font-weight:600}
+.rk b{font:700 28px/1.15 Alexandria,sans-serif}
+.rk span{font-size:12.5px;color:var(--body)}
+.rk.r b{color:var(--coralt)}
+.rwrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}
+.toc{padding:14px;gap:8px}
+html:not(.tour) .toc{position:sticky;top:12px}
+.toc-h{font-weight:700;font-size:14.5px;display:flex;flex-direction:column;gap:2px;margin:0}
+.toc-h small{font-size:12.5px;color:var(--muted);font-weight:600}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc button{width:100%;display:flex;align-items:center;gap:8px;text-align:start;border:0;background:none;color:var(--ink);font-size:13.5px;line-height:1.35;padding:6px 8px;border-radius:8px;min-height:36px}
+.toc button:hover:not([disabled]){background:var(--paper)}
+.toc .tn{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11.5px Alexandria,sans-serif;background:var(--paper);flex:none}
+.toc li.off button{color:var(--muted);opacity:.5;cursor:default}
+.toc .te{width:14px;height:14px;color:var(--goldt);margin-inline-start:auto;flex:none}
+.pn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 12px Alexandria,sans-serif;margin-inline-end:8px;vertical-align:middle}
+.ph-k>span:first-child{display:inline-flex;align-items:center}
+.ph h2 .alt{font-size:17px;color:var(--muted);font-weight:600}
+.ph-m{font-size:13px;color:var(--muted)}
+.st.ok{color:var(--ok);background:var(--oks)}
+.sec h3{font-size:16px;line-height:1.5}
+.sec .acts button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sec .sfn{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.6}
+.sfn .ico{width:15px;height:15px;flex:none;margin-top:3px}
+.sec .busy{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--gold);flex:none}
+@media (prefers-reduced-motion:no-preference){.spin{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+.sec .badge{flex-wrap:wrap;background:var(--oks);border-radius:10px;padding:4px 10px;align-self:flex-start;line-height:1.5}
+.nbox{display:flex;flex-direction:column;gap:8px;background:var(--paper);border-radius:12px;padding:12px}
+.nbox label{font-size:13.5px;font-weight:700}
+.nbox textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:15px/1.6 'IBM Plex Sans Arabic',sans-serif;padding:8px 10px;resize:vertical}
+.nshow{display:flex;gap:10px;align-items:flex-start;background:var(--golds);border-radius:12px;padding:10px 12px}
+.nshow>.ico{color:var(--goldt);flex:none;margin-top:3px}
+.nshow>div{flex:1}
+.nshow b{font-size:13px;color:var(--goldt)}
+.sec .nshow p{font-size:14.5px;line-height:1.6;margin:0}
+.srcs ol{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.6}
+.sec.flash,.ph.flash{box-shadow:0 0 0 3px var(--gold)}
+@media (max-width:1100px){.rwrap{grid-template-columns:minmax(0,1fr)}html:not(.tour) .toc{position:static}.toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}}
+@media (max-width:760px){.sec .acts .al{display:none}.sec .acts button{padding:4px 0;width:40px;justify-content:center}.sec .acts button .ico{width:17px;height:17px}.toc ol{grid-template-columns:1fr 1fr}.toc button{font-size:12.5px;min-height:32px;padding:4px 6px}.rd-k{grid-template-columns:1fr 1fr}.rk b{font-size:24px}.scn-b{grid-template-columns:minmax(0,1fr)}.qi{display:none}.rd-h .lnk span{display:inline}}
+@media (max-width:1100px){.wl{grid-template-columns:minmax(0,1fr)}.wl-art{display:none}}
+@media (max-width:980px){
+ .body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .steps{flex-direction:row;border-inline-end:0;border-bottom:1px solid var(--line);padding:8px 10px;overflow-x:auto;overflow-y:hidden}
+ #snList{flex-direction:row;gap:4px}
+ .steps-h,.steps .foot,.sn small,.sn::before{display:none}
+ .sn{min-height:44px;width:auto;flex:none;align-items:center;padding:6px 12px 6px 8px;gap:8px}
+ .sn .c{width:28px;height:28px}
+ .sn b{font-size:14px;white-space:nowrap}
+ .calc{grid-template-columns:minmax(0,1fr)}
+ .chain{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+ .bar{gap:8px;padding:8px 10px}.brand small,.lbl{display:none}.seg button{padding:6px 10px}
+ .pill span{display:none}.lnk span{display:none}
+ .h-vals{grid-template-columns:1fr 1fr}.hv.g{grid-column:1/-1;order:3}
+ .sec .cols{grid-template-columns:minmax(0,1fr)}
+ .log li{grid-template-columns:minmax(0,1fr);gap:2px}
+ .wz{padding:8px 10px;gap:8px}.wz-t{display:none}.nb span.lt{display:none}
+ .br{grid-template-columns:6.5em minmax(0,1fr) 4.8em;font-size:13px}
+ .kpi b{font-size:28px}
+}
+@media (max-width:480px){.brand .btx{display:none}.dots i{width:18px}.dots i.c{width:26px}}
+@media print{.bar,.steps,.wz,.guide,#toast{display:none!important}.app{display:block;height:auto}main{overflow:visible}}
+[dir=ltr] .flipx{transform:scaleX(-1)}
+
+/* tour clarity, 13 Dec 2026 */
+html.tour .sh .lead,html.tour .kick,html.tour .free-only{display:none}
+.g-k{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#E9B95A}
+.g-k b{font-size:16px;color:#F4EFE6}
+.g-n{font-weight:700;background:rgba(233,185,90,.16);border-radius:999px;padding:2px 10px}
+.g-try{flex-wrap:wrap;align-items:center}
+.g-try .gt{flex:1 1 0;min-width:0}
+.g-try .tk0{margin-top:0}
+.g-try.ok>.ico{margin-top:0}
+.g-try.cur{background:rgba(233,185,90,.14);outline:1px dashed rgba(233,185,90,.55)}
+.g-next{min-height:42px;padding:8px 16px;font-size:14.5px}
+.g-next .ico{width:16px;height:16px}
+.nb.p:not(.ready){background:var(--card);border-color:var(--line);color:var(--ink)}
+.fold>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;color:var(--bluet);padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);min-height:42px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary .ico{width:16px;height:16px}
+.fold>summary::after{content:"";width:7px;height:7px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-inline-start:2px;margin-top:-4px}
+.fold[open]>summary::after{transform:rotate(-135deg);margin-top:3px}
+.fold[open]>summary{margin-bottom:14px}
+.fold>summary:hover{background:var(--paper)}
+.calcd>summary .tag{margin-inline-start:2px}
+.ask .pipe{margin-top:2px}
+html.tour .pdone .btn{display:none}
+.strip .dl small{position:absolute;top:60px;left:50%;transform:translateX(-50%);font:600 12.5px/1.2 'IBM Plex Sans Arabic',sans-serif;color:var(--muted);white-space:nowrap}
+html.tour .filters{margin-top:4px}
+@media (max-width:760px){.wz-mid{display:none}.wz .nb.p{flex:1;justify-content:center;white-space:normal;text-align:center;line-height:1.3}.wz .nb.p span.lt{display:inline}}
+@media (max-width:760px){
+ .guide{position:sticky;top:0;z-index:4;background:var(--paper);padding:8px 12px 10px;box-shadow:0 6px 12px -10px rgba(11,26,43,.35)}
+ .g-in{padding:10px 12px;gap:10px;border-radius:14px}
+ .g-ic,.g-see{display:none}
+ .g-tx{gap:6px}
+ .g-try{padding:8px 10px;font-size:14px}
+ .g-next{width:100%;justify-content:center;min-height:40px}
+ html.tour .sh .lead{display:block}
+}
+/* moving pointers: "press here" bobs above the task, Next bobs once the task is done (13 Dec 2026) */
+.spot::after{content:attr(data-hint) " \2193";z-index:6;padding:7px 12px;font-size:13.5px;box-shadow:0 8px 18px -6px rgba(11,26,43,.45)}
+@media (prefers-reduced-motion:no-preference){
+ .spot::after{animation:bob 1s ease-in-out infinite}
+ .g-next,.nb.p.ready,html:not(.tour) .wl-cta [data-act="tour"]{animation:bobBtn 1.1s ease-in-out infinite}
+ .g-next:hover,.g-next:focus-visible,.nb.p.ready:hover,.nb.p.ready:focus-visible,.wl-cta [data-act="tour"]:hover{animation-play-state:paused}
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes bobBtn{0%,100%{transform:translateY(0);box-shadow:0 0 0 0 rgba(226,169,59,.5)}50%{transform:translateY(-5px);box-shadow:0 0 0 9px rgba(226,169,59,.16)}}
+dialog.vid{width:min(980px,94vw)}
+.vid video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#0B1A2B;display:block}
+.wl-cta{flex-wrap:wrap}
+.wl-cta{align-items:center}.wl-free{font-size:15px;padding:6px 4px}
+@media (max-width:760px){.wl-free span{display:inline}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5-4.8 2 2.2-5z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h3.5"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2h.01"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/></symbol><symbol id="i-cols" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-stamp" viewBox="0 0 24 24"><path d="M9 4h6l-1 6h-4z"/><path d="M5 14h14v3H5zM7 20h10"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-shorten" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-chevR" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-chevL" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9-4.9-1.8 4.9-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8.5 9h7M8.5 12.5h4"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol></svg>
+<div class="app" id="app">
+<header class="bar">
+ <button type="button" class="brand" data-act="home" data-l="البداية|Start page"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg></span><span class="btx"><b><span class="ar" lang="ar">بوصلة القرار</span><span class="en" lang="en">Decision Compass</span></b><small><span class="ar" lang="ar">نموذج تجريبي · DEC-03</span><span class="en" lang="en">Interactive demo · DEC-03</span></small></span></button>
+ <div class="mode" id="modeBox"></div>
+ <div class="tools">
+  <div class="seg" id="segLang" role="group" data-l="اللغة|Language"><button type="button" data-v="ar" lang="ar">العربية</button><button type="button" data-v="en" lang="en">English</button></div>
+  <div class="seg" id="segSkin" role="group" data-l="المظهر|Theme"><button type="button" data-v="light"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg><span class="lbl"><span class="ar" lang="ar">فاتح</span><span class="en" lang="en">Light</span></span></button><button type="button" data-v="dark"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg><span class="lbl"><span class="ar" lang="ar">داكن</span><span class="en" lang="en">Dark</span></span></button></div>
+  <button type="button" class="ib" data-act="help" data-l="المساعدة|Help"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg></button>
+ </div>
+</header>
+
+<div class="body">
+<nav class="steps" data-l="خطوات الجولة|Tour steps">
+ <p class="steps-h"><span class="ar" lang="ar">ست خطوات · ثلاث دقائق</span><span class="en" lang="en">Six steps · three minutes</span></p>
+ <div id="snList"></div>
+ <p class="foot"><span class="ar" lang="ar">الأرقام من مصادر رسمية منشورة حتى 2 ديسمبر 2026. الأسماء والأوقات أمثلة توضيحية، ولا توجد بيانات شخصية.</span><span class="en" lang="en">Figures come from official sources published up to 2 Dec 2026. Names and times are illustrative; there is no personal data.</span></p>
+</nav>
+
+<main id="main">
+<div class="guide" id="guide" hidden>
+ <div class="g-in" role="region" data-l="دليل الجولة|Tour guide">
+  <span class="g-ic"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg></span>
+  <div class="g-tx">
+   <p class="g-k" id="gK"></p>
+   <p class="g-see" id="gSee"></p>
+   <div class="g-try" id="gTry" aria-live="polite"></div>
+  </div>
+ </div>
+</div>
+
+<!-- welcome -->
+<section class="view welcome" data-v="welcome" hidden>
+ <div class="wl">
+  <div class="wl-tx">
+   <span class="chip"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span class="ar" lang="ar">نموذج تجريبي تفاعلي · التحدي DEC-03</span><span class="en" lang="en">Interactive demo · Challenge DEC-03</span></span>
+   <h1 tabindex="-1"><span class="ar" lang="ar">بوصلة القرار</span><span class="en" lang="en">Decision Compass</span></h1>
+   <p class="wl-lead"><span class="ar" lang="ar">اسأل عن موضوع، واحصل على تقرير تحليلي ولوحة مؤشرات بالعربية والإنجليزية، كل رقم فيهما بمصدره. في ثلاث دقائق: تسأل، فتقرأ التقرير وتعدّله، ثم تتحقق من الأدلة وراء أرقامه، ثم يعتمده المسؤول.</span><span class="en" lang="en">Ask about a topic and get an analytical report and dashboard in Arabic and English, every number sourced. In three minutes: you ask, read and edit the report, check the evidence behind its numbers, then an official approves it.</span></p>
+   <div class="scn"><span class="scn-i"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg></span><div><b><span class="ar" lang="ar">الحالة: 13 ديسمبر 2026</span><span class="en" lang="en">The case: 13 December 2026</span></b><p><span class="ar" lang="ar">يطلب نائب الوزير للسياسات المالية تقريرًا عاجلًا: ما أثر ارتفاع الفائدة على خدمة الدين؟ فقد رفع مزاد 26 نوفمبر عائد أذون العام إلى 26.35%، بينما تفترض الموازنة متوسط 18% للأذون والسندات. أنت محلل في وحدة السياسات المالية الكلية.</span><span class="en" lang="en">The Deputy Minister for Fiscal Policies asks for an urgent report: how do rising interest rates affect debt service? The 26 November auction lifted the 1-year T-bill yield to 26.35%, while the budget assumes an 18% average for T-bills and bonds. You are an analyst in the Macro-Fiscal Policy Unit.</span></p></div></div>
+   <ol class="wl-steps" data-l="خطوات الجولة|Tour steps"><li><span class="n">1</span><span class="ar" lang="ar">اسأل</span><span class="en" lang="en">Ask</span></li><li><span class="n">2</span><span class="ar" lang="ar">اقرأ التقرير وعدّله</span><span class="en" lang="en">Read and edit the report</span></li><li><span class="n">3</span><span class="ar" lang="ar">لوحة الإنذار</span><span class="en" lang="en">Early warning</span></li><li><span class="n">4</span><span class="ar" lang="ar">الأدلة عبر الزمن</span><span class="en" lang="en">Evidence over time</span></li><li><span class="n">5</span><span class="ar" lang="ar">الأثر والسيناريوهات</span><span class="en" lang="en">Impact and scenarios</span></li><li><span class="n">6</span><span class="ar" lang="ar">الاعتماد</span><span class="en" lang="en">Approval</span></li></ol>
+   <div class="wl-cta"><button type="button" class="btn p lg" data-act="tour"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span class="ar" lang="ar">ابدأ الجولة الموجهة</span><span class="en" lang="en">Start the guided tour</span><small><span class="ar" lang="ar">3 دقائق</span><span class="en" lang="en">3 min</span></small></button><button type="button" class="btn lg" data-act="video"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span class="ar" lang="ar">شاهد الفيديو</span><span class="en" lang="en">Watch the video</span><small><span class="ar" lang="ar">دقيقة</span><span class="en" lang="en">1 min</span></small></button><button type="button" class="lnk wl-free" data-act="free"><span class="ar" lang="ar">أو استكشف بحرية</span><span class="en" lang="en">or explore on your own</span></button></div>
+   <p class="fine"><span class="ar" lang="ar">كل رقم هنا من مصدر رسمي منشور حتى 2 ديسمبر 2026، ويمكنك فتح مصدره. الأسماء والأوقات أمثلة توضيحية، ولا توجد بيانات شخصية.</span><span class="en" lang="en">Every figure here comes from an official source published up to 2 Dec 2026, and you can open its source. Names and times are illustrative; there is no personal data.</span></p>
+  </div>
+  <div class="wl-art" aria-hidden="true">
+   <div class="mk"><div class="mk-h"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="ar" lang="ar">سؤال المحلل</span><span class="en" lang="en">The analyst's question</span></div><b class="mk-t"><span class="ar" lang="ar">ما أثر ارتفاع الفائدة على خدمة الدين؟</span><span class="en" lang="en">How do rising rates affect debt service?</span></b><div class="mk-v"><span><small><span class="ar" lang="ar">الموازنة</span><span class="en" lang="en">Budget</span></small><b>18%</b></span><i class="mk-line"></i><span><small><span class="ar" lang="ar">السوق</span><span class="en" lang="en">Market</span></small><b class="r">26.35%</b></span></div></div>
+   <div class="mk"><div class="mk-h"><svg class="ico" aria-hidden="true"><use href="#i-calc"/></svg><span class="ar" lang="ar">الأثر على الموازنة</span><span class="en" lang="en">Budget impact</span></div><div class="mk-big"><b>120</b><span><span class="ar" lang="ar">مليار جنيه لكل نقطة مئوية عند إعادة تسعير الدين كاملًا</span><span class="en" lang="en">EGP bn per percentage point once the debt fully reprices</span></span></div></div>
+   <div class="mk"><div class="mk-h"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span class="ar" lang="ar">تقرير من 11 جزءًا ولوحة مؤشرات</span><span class="en" lang="en">11-part report and dashboard</span><span class="mk-l"><span class="ar" lang="ar">عربي · English</span><span class="en" lang="en">Arabic · English</span></span></div><div class="mk-sign"><span class="ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span class="ar" lang="ar">المحلل</span><span class="en" lang="en">Analyst</span></span><span class="ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span class="ar" lang="ar">المراجع</span><span class="en" lang="en">Reviewer</span></span><span><span class="ar" lang="ar">المعتمد</span><span class="en" lang="en">Approver</span></span></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 1 ask -->
+<section class="view" data-v="ask" hidden>
+ <header class="sh">
+  <p class="kick"><span class="kn">1</span><span class="ar" lang="ar">اسأل</span><span class="en" lang="en">Ask</span></p>
+  <div class="sh-r"><h1 tabindex="-1"><span class="ar" lang="ar">عن أي موضوع تريد تقريرًا؟</span><span class="en" lang="en">What do you want a report on?</span></h1><button type="button" class="q" data-act="pull" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span class="ar" lang="ar">ما هذه الشاشة؟</span><span class="en" lang="en">What is this screen?</span></button></div>
+  <p class="lead"><span class="ar" lang="ar">اكتب سؤالك أو اختر موضوعًا، واختر شكل التقرير. تبحث البوصلة في مكتبة المصادر، وتقارن التقديرات، وتحسب الأثر، ثم تكتب التقرير.</span><span class="en" lang="en">Type a question or pick a topic, and choose the report format. The Compass searches its source library, compares estimates, costs the impact, then writes the report.</span></p>
+  <div class="pull" hidden></div>
+ </header>
+ <div class="card ask">
+  <label class="qlab" for="qIn"><span class="ar" lang="ar">سؤالك</span><span class="en" lang="en">Your question</span></label>
+  <div class="qrow"><span class="qi"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span><input id="qIn" type="text" autocomplete="off" spellcheck="false"><button type="button" class="btn p" id="buildBtn"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg><span class="ar" lang="ar">أنشئ التقرير</span><span class="en" lang="en">Build the report</span></button></div>
+  <div class="pipe" id="pipe" hidden aria-live="polite"></div>
+  <p class="sub-h"><span class="ar" lang="ar">أو اختر موضوعًا من أمثلة دليل المسابقة</span><span class="en" lang="en">Or pick a topic from the challenge's examples</span></p>
+  <div class="topics" id="topics" role="group" data-l="الموضوعات|Topics"></div>
+  <p class="tnote" id="tNote" hidden></p>
+  <div class="opts">
+   <div class="opt"><span class="ok-l"><span class="ar" lang="ar">شكل التقرير</span><span class="en" lang="en">Format</span></span><div class="seg" id="optFmt" role="group" data-l="شكل التقرير|Report format"><button type="button" data-v="full"><span class="ar" lang="ar">تقرير كامل · 11 جزءًا</span><span class="en" lang="en">Full report · 11 parts</span></button><button type="button" data-v="brief"><span class="ar" lang="ar">موجز للقيادة · 6 أجزاء</span><span class="en" lang="en">Leadership brief · 6 parts</span></button></div></div>
+   <div class="opt"><span class="ok-l"><span class="ar" lang="ar">اللغة</span><span class="en" lang="en">Language</span></span><span class="fx-c"><span class="ar" lang="ar">العربية والإنجليزية، متطابقتان</span><span class="en" lang="en">Arabic and English, matching</span></span></div>
+   <div class="opt"><span class="ok-l"><span class="ar" lang="ar">إلى</span><span class="en" lang="en">For</span></span><span class="fx-c"><span class="ar" lang="ar">نائب الوزير للسياسات المالية</span><span class="en" lang="en">Deputy Minister for Fiscal Policies</span></span></div>
+  </div>
+ </div>
+ <div class="card lib">
+  <div class="lib-h"><div><h2><span class="ar" lang="ar">مكتبة المصادر</span><span class="en" lang="en">Source library</span></h2><p class="note"><span class="ar" lang="ar">تدخل المصادر بطريقتين: جلب آلي مجدول من المصادر الرسمية المنشورة، ورفع المحلل لتقاريره. يُحفظ كل مستند بمصدره وصفحاته وتاريخ الاطلاع عليه.</span><span class="en" lang="en">Sources come in two ways: scheduled collection from published official sources, and analysts' own uploads. Each document is kept with its source, pages and access date.</span></p></div><button type="button" class="btn" id="upBtn"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg><span class="ar" lang="ar">رفع تقرير</span><span class="en" lang="en">Upload a report</span></button></div>
+  <details class="fold"><summary><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span class="ar" lang="ar">اعرض المستندات التسعة</span><span class="en" lang="en">Show the nine documents</span></summary>
+  <div class="scroll"><table><thead><tr><th><span class="ar" lang="ar">المستند</span><span class="en" lang="en">Document</span></th><th><span class="ar" lang="ar">كيف يصل</span><span class="en" lang="en">How it arrives</span></th><th><span class="ar" lang="ar">التحديث</span><span class="en" lang="en">Updated</span></th><th><span class="ar" lang="ar">آخر اطلاع</span><span class="en" lang="en">Last accessed</span></th><th><span class="ar" lang="ar">المصدر</span><span class="en" lang="en">Source</span></th></tr></thead><tbody id="libRows"></tbody></table></div>
+  </details>
+  <p class="note"><span class="ar" lang="ar">في هذا النموذج 9 مستندات منشورة. في النموذج الأولي نحو 150 تقريرًا وأكثر من 2,000 قيمة من واجهات البيانات الرسمية.</span><span class="en" lang="en">This demo holds 9 published documents. The prototype will hold about 150 reports and more than 2,000 values from official data interfaces.</span></p>
+ </div>
+</section>
+
+<!-- 2 early-warning dashboard -->
+<section class="view" data-v="alert" hidden>
+ <header class="sh">
+  <p class="kick"><span class="kn">3</span><span class="ar" lang="ar">لوحة الإنذار المبكر</span><span class="en" lang="en">Early-warning dashboard</span></p>
+  <div class="sh-r"><h1 tabindex="-1"><span class="ar" lang="ar">هل ابتعد شيء عن الموازنة؟</span><span class="en" lang="en">Is anything drifting from the budget?</span></h1><button type="button" class="q" data-act="pull" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span class="ar" lang="ar">ما هذه الشاشة؟</span><span class="en" lang="en">What is this screen?</span></button></div>
+  <p class="lead"><span class="ar" lang="ar">لوحة مؤشرات تقارن افتراضات موازنة 2026/2027 بآخر بيانات السوق والتقديرات الخارجية، وتنبّه حين تتسع الفجوة. يرافقها كل تقرير عن الموضوع.</span><span class="en" lang="en">A dashboard comparing FY2026/27 budget assumptions with the latest market data and outside estimates, alerting when a gap widens. It comes with every report on the topic.</span></p>
+  <div class="pull" hidden></div>
+ </header>
+ <article class="card hero" id="hero"></article>
+ <p class="sub-h"><span class="ar" lang="ar">مؤشرات أخرى تحت المتابعة</span><span class="en" lang="en">Other indicators being watched</span></p>
+ <div class="tiles" id="tiles"></div>
+ <p class="sub-h"><span class="ar" lang="ar">إشارات من تنفيذ الموازنة</span><span class="en" lang="en">Signals from budget execution</span></p>
+ <div class="signals" id="signals"></div>
+</section>
+
+<!-- 3 evidence -->
+<section class="view" data-v="evidence" hidden>
+ <header class="sh">
+  <p class="kick"><span class="kn">4</span><span class="ar" lang="ar">الأدلة عبر الزمن</span><span class="en" lang="en">Evidence over time</span></p>
+  <div class="sh-r"><h1 tabindex="-1"><span class="ar" lang="ar">ماذا قالت المؤسسات، الآن وسابقًا؟</span><span class="en" lang="en">What do institutions say, now and before?</span></h1><button type="button" class="q" data-act="pull" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span class="ar" lang="ar">ما هذه الشاشة؟</span><span class="en" lang="en">What is this screen?</span></button></div>
+  <p class="lead"><span class="ar" lang="ar">سجل يحفظ كل تقدير بمؤسسته وتاريخ إصداره وأساس قياسه وصفحته، فيقارن بين الجهات وعبر الزمن. لا نقارن إلا المتماثل أساسًا ونطاقًا.</span><span class="en" lang="en">A ledger that keeps every estimate with its institution, issue date, basis and page, so it can compare across institutions and over time. We only compare like with like.</span></p>
+  <div class="pull" hidden></div>
+ </header>
+ <div class="filters" id="filters" role="group" data-l="المؤشر|Indicator"></div>
+ <div class="card">
+  <div id="strip"></div>
+  <div class="scroll"><table><caption><span class="ar" lang="ar">تاريخ الاطلاع على كل المصادر: 2 ديسمبر 2026.</span><span class="en" lang="en">All sources accessed on 2 Dec 2026.</span></caption><thead><tr><th><span class="ar" lang="ar">المؤسسة أو الإصدار</span><span class="en" lang="en">Institution or vintage</span></th><th><span class="ar" lang="ar">التاريخ</span><span class="en" lang="en">Date</span></th><th><span class="ar" lang="ar">القيمة</span><span class="en" lang="en">Value</span></th><th><span class="ar" lang="ar">الأساس</span><span class="en" lang="en">Basis</span></th><th><span class="ar" lang="ar">المصدر</span><span class="en" lang="en">Source</span></th></tr></thead><tbody id="ledger"></tbody></table></div>
+ </div>
+ <div class="spread" id="spread"></div>
+</section>
+
+<!-- 4 impact -->
+<section class="view" data-v="impact" hidden>
+ <header class="sh">
+  <p class="kick"><span class="kn">5</span><span class="ar" lang="ar">الأثر والسيناريوهات</span><span class="en" lang="en">Impact and scenarios</span></p>
+  <div class="sh-r"><h1 tabindex="-1"><span class="ar" lang="ar">كم سيكلّف ذلك، وفي أي سيناريو؟</span><span class="en" lang="en">What will it cost, and under which scenario?</span></h1><button type="button" class="q" data-act="pull" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span class="ar" lang="ar">ما هذه الشاشة؟</span><span class="en" lang="en">What is this screen?</span></button></div>
+  <p class="lead"><span class="ar" lang="ar">حاسبات برمجية بمعاملات الوزارة المنشورة، وثلاثة سيناريوهات جاهزة. تقدير أولي ثابت: نثبّت حجم الدين ونسبة التمرير وسياسة البنك المركزي، وما ليس رسميًا معلَّم بوضوح.</span><span class="en" lang="en">Code calculators using the Ministry's published coefficients, with three ready-made scenarios. A first-round, static estimate: debt stock, pass-through and central-bank policy are held fixed, and anything unofficial is clearly marked.</span></p>
+  <div class="pull" hidden></div>
+ </header>
+ <div class="card scen">
+  <div class="scen-h"><h2><span class="ar" lang="ar">السيناريوهات</span><span class="en" lang="en">Scenarios</span></h2><span class="tag il"><span class="ar" lang="ar">افتراضات توضيحية</span><span class="en" lang="en">Illustrative assumptions</span></span></div>
+  <div class="scn-b" id="scnBtns" role="group" data-l="السيناريوهات|Scenarios"></div>
+  <div class="scroll"><table class="sct"><thead><tr><th><span class="ar" lang="ar">السيناريو</span><span class="en" lang="en">Scenario</span></th><th><span class="ar" lang="ar">الفائدة، السنة الأولى</span><span class="en" lang="en">Interest, year 1</span></th><th><span class="ar" lang="ar">الفائدة، إعادة تسعير كاملة</span><span class="en" lang="en">Interest, full repricing</span></th><th><span class="ar" lang="ar">سعر الصرف</span><span class="en" lang="en">Exchange rate</span></th><th><span class="ar" lang="ar">النفط (غير رسمي)</span><span class="en" lang="en">Oil (unofficial)</span></th></tr></thead><tbody id="scnRows"></tbody></table></div>
+  <p class="note"><span class="ar" lang="ar">مليار جنيه. افتح الحاسبة أدناه لتغيير الافتراضات بنفسك.</span><span class="en" lang="en">EGP bn. Open the calculator below to change the assumptions yourself.</span></p>
+ </div>
+ <details class="fold calcd"><summary><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg><span class="ar" lang="ar">الحاسبة: غيّر الافتراضات بنفسك</span><span class="en" lang="en">Calculator: change the assumptions yourself</span><span class="tag of"><span class="ar" lang="ar">معاملات الوزارة</span><span class="en" lang="en">Ministry coefficients</span></span></summary>
+ <div class="calc">
+  <div class="card">
+   <h2><span class="ar" lang="ar">المدخلات</span><span class="en" lang="en">Inputs</span></h2>
+   <div class="ctl" id="ctlShock"><label for="shock"><span><span class="ar" lang="ar">ارتفاع متوسط الفائدة على الأذون والسندات</span><span class="en" lang="en">Rise in the average rate on T-bills and bonds</span></span><output id="o-shock" for="shock"></output></label><input id="shock" type="range" min="0" max="8" step="0.25" value="1"></div>
+   <details class="adv"><summary><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg><span class="ar" lang="ar">جدول إعادة التسعير</span><span class="en" lang="en">Repricing schedule</span><span class="tag il"><span class="ar" lang="ar">افتراض توضيحي</span><span class="en" lang="en">Illustrative</span></span></summary>
+    <p class="note"><span class="ar" lang="ar">نسبة الدين المحلي التي يُعاد تسعيرها في كل سنة. القيم الافتراضية توضيحية ويمكن تعديلها.</span><span class="en" lang="en">The share of domestic debt that reprices each year. The defaults are illustrative and can be changed.</span></p>
+    <div class="ctl"><label for="r1"><span><span class="ar" lang="ar">السنة الأولى</span><span class="en" lang="en">Year 1</span></span><output id="o-r1" for="r1"></output></label><input id="r1" type="range" min="0" max="100" step="1" value="64"></div>
+    <div class="ctl"><label for="r2"><span><span class="ar" lang="ar">السنة الثانية</span><span class="en" lang="en">Year 2</span></span><output id="o-r2" for="r2"></output></label><input id="r2" type="range" min="0" max="100" step="1" value="16"></div>
+    <div class="ctl"><label for="r3"><span><span class="ar" lang="ar">السنة الثالثة</span><span class="en" lang="en">Year 3</span></span><output id="o-r3" for="r3"></output></label><input id="r3" type="range" min="0" max="100" step="1" value="16"></div>
+   </details>
+   <div class="ctl"><label for="fx"><span><span class="ar" lang="ar">انخفاض الجنيه عن 47 للدولار</span><span class="en" lang="en">Pound weaker than 47 per dollar</span></span><output id="o-fx" for="fx"></output></label><input id="fx" type="range" min="0" max="12" step="0.5" value="7.5"></div>
+   <div class="ctl"><label for="oil"><span><span class="ar" lang="ar">زيادة برنت عن 75 دولارًا</span><span class="en" lang="en">Brent above $75</span> <span class="tag un"><span class="ar" lang="ar">غير رسمي</span><span class="en" lang="en">Unofficial</span></span></span><output id="o-oil" for="oil"></output></label><input id="oil" type="range" min="0" max="60" step="1" value="25"></div>
+   <div class="row"><button class="btn" id="reset" type="button"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg><span class="ar" lang="ar">القيم الافتراضية</span><span class="en" lang="en">Reset to defaults</span></button></div>
+  </div>
+  <div class="card" aria-live="polite">
+   <h2><span class="ar" lang="ar">التكلفة الإضافية على الموازنة</span><span class="en" lang="en">Extra cost to the budget</span></h2>
+   <div class="kpis" id="kpis"></div>
+   <div id="bars"></div>
+   <p class="note" id="calcNote"></p>
+  </div>
+ </div>
+ </details>
+</section>
+
+<!-- 5 report -->
+<section class="view" data-v="report" hidden>
+ <header class="sh">
+  <p class="kick"><span class="kn">2</span><span class="ar" lang="ar">التقرير</span><span class="en" lang="en">The report</span></p>
+  <div class="sh-r"><h1 tabindex="-1"><span class="ar" lang="ar">ماذا يقرأ صاحب القرار؟</span><span class="en" lang="en">What does the decision-maker read?</span></h1><button type="button" class="q" data-act="pull" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span class="ar" lang="ar">ما هذه الشاشة؟</span><span class="en" lang="en">What is this screen?</span></button></div>
+  <p class="lead"><span class="ar" lang="ar">تقرير بالهيكل المطلوب من 11 جزءًا، بالعربية والإنجليزية متطابقتين، ولكل رقم مصدره. أعد صياغة أي قسم أو اختصره أو أضف ملاحظة أو أعد توليده، وتبقى الأقسام الأخرى كما هي.</span><span class="en" lang="en">A report in the required 11-part structure, in matching Arabic and English, every number sourced. Rephrase, shorten, annotate or regenerate any section, and the other sections stay as they are.</span></p>
+  <div class="pull" hidden></div>
+ </header>
+ <div class="mbar">
+  <div class="seg" id="segFmt" role="group" data-l="شكل التقرير|Report format"><button type="button" data-v="full"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span class="ar" lang="ar">تقرير كامل</span><span class="en" lang="en">Full report</span></button><button type="button" data-v="brief"><svg class="ico" aria-hidden="true"><use href="#i-shorten"/></svg><span class="ar" lang="ar">موجز للقيادة</span><span class="en" lang="en">Leadership brief</span></button></div>
+  <div class="seg" id="segMemo" role="group" data-l="لغة العرض|Display language"><button type="button" data-v="one"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span class="ar" lang="ar">لغة الواجهة</span><span class="en" lang="en">Interface language</span></button><button type="button" data-v="both"><svg class="ico" aria-hidden="true"><use href="#i-cols"/></svg><span class="ar" lang="ar">النسختان جنبًا إلى جنب</span><span class="en" lang="en">Both, side by side</span></button></div>
+  <span class="chk"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span class="ar" lang="ar">مدقق الأرقام: كل رقم مطابق لمصدره</span><span class="en" lang="en">Number checker: every number matches its source</span></span>
+ </div>
+ <div class="card rdash" id="rdash"></div>
+ <div class="rwrap">
+  <nav class="card toc" id="toc" data-l="أجزاء التقرير|Report parts"></nav>
+  <article class="paper" id="paper"></article>
+ </div>
+ <div class="row free-only"><button type="button" class="btn p" data-act="goto" data-to="approve"><svg class="ico" aria-hidden="true"><use href="#i-stamp"/></svg><span class="ar" lang="ar">إرسال للاعتماد</span><span class="en" lang="en">Send for approval</span></button></div>
+</section>
+
+<!-- 6 approve -->
+<section class="view" data-v="approve" hidden>
+ <header class="sh">
+  <p class="kick"><span class="kn">6</span><span class="ar" lang="ar">الاعتماد والتدقيق</span><span class="en" lang="en">Approval and audit</span></p>
+  <div class="sh-r"><h1 tabindex="-1"><span class="ar" lang="ar">من راجع واعتمد، وما الذي سُجّل؟</span><span class="en" lang="en">Who reviewed and approved, and what was recorded?</span></h1><button type="button" class="q" data-act="pull" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span class="ar" lang="ar">ما هذه الشاشة؟</span><span class="en" lang="en">What is this screen?</span></button></div>
+  <p class="lead"><span class="ar" lang="ar">لا يخرج شيء دون اعتماد بشري. كل طلب ودليل ومخرج واعتماد محفوظ في سجل لا يُعدَّل.</span><span class="en" lang="en">Nothing leaves without human approval. Every request, piece of evidence, output and sign-off is kept in a log that cannot be edited.</span></p>
+  <div class="pull" hidden></div>
+ </header>
+ <div class="card">
+  <h2><span class="ar" lang="ar">سلسلة الاعتماد</span><span class="en" lang="en">Approval chain</span></h2>
+  <ol class="chain" id="chain"></ol>
+  <div class="row"><button class="btn p" id="advance" type="button"></button><span class="note"><span class="ar" lang="ar">يمكن للمسؤول تعديل أي مخرج أو رفضه، وتُسجَّل كل خطوة.</span><span class="en" lang="en">An official can edit or reject any output, and every step is logged.</span></span></div>
+  <div class="win" id="win" hidden><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span class="ar" lang="ar">اعتُمد التقرير. ستجد كل خطوة مسجلة أدناه بالاسم والوقت.</span><span class="en" lang="en">The report is approved. Every step is logged below with name and time.</span></div>
+ </div>
+ <div class="card">
+  <h2><span class="ar" lang="ar">سجل التدقيق</span><span class="en" lang="en">Audit log</span> <span class="note"><span class="ar" lang="ar">الأحدث أولًا · ما قمت به في هذه الجولة مميَّز</span><span class="en" lang="en">Newest first · what you did in this tour is highlighted</span></span></h2>
+  <ul class="log" id="log"></ul>
+ </div>
+</section>
+
+<!-- done -->
+<section class="view" data-v="done" hidden>
+ <div class="dn-hero"><span class="dn-ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><h1 tabindex="-1"><span class="ar" lang="ar">اكتملت الجولة</span><span class="en" lang="en">Tour complete</span></h1><p class="lead"><span class="ar" lang="ar">رأيت الدورة كاملة: من سؤال ومكتبة مصادر، إلى تقرير ولوحة مؤشرات معتمدين، وكل رقم بمصدره.</span><span class="en" lang="en">You saw the whole cycle: from a question and a source library to an approved report and dashboard, with every number sourced.</span></p></div>
+ <div class="dn-grid">
+  <div class="card"><small><span class="ar" lang="ar">1 و2 · السؤال والتقرير</span><span class="en" lang="en">1–2 · Question and report</span></small><b><span class="ar" lang="ar">11 جزءًا</span><span class="en" lang="en">11 parts</span></b><span><span class="ar" lang="ar">تقرير بالعربية والإنجليزية يُعدَّل قسمًا قسمًا، وأرقامه لا تتغير.</span><span class="en" lang="en">A report in Arabic and English, edited section by section, its numbers unchanged.</span></span></div>
+  <div class="card"><small><span class="ar" lang="ar">3 · لوحة الإنذار</span><span class="en" lang="en">3 · Early warning</span></small><b><span class="ar" lang="ar">8.35 نقطة</span><span class="en" lang="en">8.35 pts</span></b><span><span class="ar" lang="ar">فجوة بين السوق والموازنة، من مصادر تُجمع تلقائيًا، ومعها مصدرها.</span><span class="en" lang="en">A gap between market and budget, from automatically collected sources, with its source.</span></span></div>
+  <div class="card"><small><span class="ar" lang="ar">4 · الأدلة عبر الزمن</span><span class="en" lang="en">4 · Evidence over time</span></small><b><span class="ar" lang="ar">22% ثم 18%</span><span class="en" lang="en">22% then 18%</span></b><span><span class="ar" lang="ar">تقدير العام الماضي ثم افتراض الموازنة، مقابل 26.35% في السوق.</span><span class="en" lang="en">Last year's estimate, then the budget assumption, against 26.35% in the market.</span></span></div>
+  <div class="card"><small><span class="ar" lang="ar">5 و6 · الأثر والاعتماد</span><span class="en" lang="en">5–6 · Impact and approval</span></small><b><span class="ar" lang="ar">39.2 مليار</span><span class="en" lang="en">EGP 39.2bn</span></b><span><span class="ar" lang="ar">كلفة النقطة في السنة الأولى، ثم اعتماد بشري مسجل بالاسم والوقت.</span><span class="en" lang="en">The year-1 cost of one point, then human approval logged by name and time.</span></span></div>
+ </div>
+ <div class="dn-cta"><a class="btn p lg" href="https://abdosameh.github.io/masar-dec03/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg><span class="ar" lang="ar">العودة إلى العرض التقديمي</span><span class="en" lang="en">Back to the pitch deck</span></a><button type="button" class="btn lg" data-act="free"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg><span class="ar" lang="ar">استكشف بحرية</span><span class="en" lang="en">Explore on your own</span></button><button type="button" class="btn lg ghost" data-act="restart"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg><span class="ar" lang="ar">أعد الجولة</span><span class="en" lang="en">Restart the tour</span></button></div>
+ <p class="fine"><span class="ar" lang="ar">سجل التدقيق يحتفظ بكل ما قمت به، حتى بعد إعادة الجولة.</span><span class="en" lang="en">The audit log keeps everything you did, even after a restart.</span></p>
+</section>
+</main>
+</div>
+
+<footer class="wz" id="wz" hidden>
+ <button type="button" class="nb" id="back" data-act="back"><svg class="ico flipx" aria-hidden="true"><use href="#i-chevR"/></svg><span class="lt" id="backT"></span></button>
+ <div class="wz-mid"><div class="dots" id="dots" aria-hidden="true"></div><span class="wz-t" id="wzT"></span></div>
+ <button type="button" class="nb p" id="fwd" data-act="next"><span class="lt" id="fwdT"></span><svg class="ico flipx" aria-hidden="true"><use href="#i-chevL"/></svg></button>
+</footer>
+</div>
+
+<dialog id="vidDlg" class="vid" aria-labelledby="vT">
+ <div class="dlg">
+  <div class="dlg-h"><div><p class="dlg-k"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span class="ar" lang="ar">فيديو الجولة</span><span class="en" lang="en">Tour video</span></p><h2 id="vT"><span class="ar" lang="ar">بوصلة القرار في دقيقة</span><span class="en" lang="en">Decision Compass in one minute</span></h2></div><button type="button" class="x" data-act="close" data-l="إغلاق|Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <video id="vid" controls playsinline preload="none" poster="masar-tour.jpg"><source src="masar-tour.mp4" type="video/mp4"><track kind="subtitles" srclang="ar" label="العربية" src="masar-tour-ar.vtt"><track kind="subtitles" srclang="en" label="English" src="masar-tour-en.vtt"></video>
+  <p class="note"><span class="ar" lang="ar">التعليق الصوتي مولَّد بالذكاء الاصطناعي (Google Gemini). الترجمة متاحة بالعربية والإنجليزية من زر CC.</span><span class="en" lang="en">The voiceover is AI-generated (Google Gemini). Captions in Arabic and English are under the CC button.</span></p>
+  <div class="row"><button type="button" class="btn p" data-act="tour"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span class="ar" lang="ar">جرّب الجولة الموجهة بنفسك</span><span class="en" lang="en">Take the guided tour yourself</span></button></div>
+ </div>
+</dialog>
+<dialog id="srcDlg" aria-labelledby="sT">
+ <div class="dlg">
+  <div class="dlg-h"><div><p class="dlg-k"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span class="ar" lang="ar">المصدر</span><span class="en" lang="en">Source</span></p><h2 id="sT"></h2></div><button type="button" class="x" data-act="close" data-l="إغلاق|Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <p class="meta" id="sM"></p>
+  <p class="acc"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span class="ar" lang="ar">تاريخ الاطلاع: 2 ديسمبر 2026</span><span class="en" lang="en">Accessed: 2 Dec 2026</span></p>
+  <blockquote><small><span class="ar" lang="ar">ما يقوله المصدر (ملخّص)</span><span class="en" lang="en">What the source says (summary)</span></small><span id="sQ"></span></blockquote>
+  <div class="row"><a class="btn" id="sU" href="#" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg><span class="ar" lang="ar">فتح المصدر الرسمي</span><span class="en" lang="en">Open the official source</span></a></div>
+  <p class="note"><span class="ar" lang="ar">في التشغيل الفعلي يفتح المستند على الصفحة نفسها، ويُحفظ نصه في مكتبة المصادر.</span><span class="en" lang="en">In production the document opens on the same page, and its text is kept in the source library.</span></p>
+ </div>
+</dialog>
+
+<dialog id="helpDlg" aria-labelledby="hT">
+ <div class="dlg">
+  <div class="dlg-h"><div><p class="dlg-k"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span class="ar" lang="ar">المساعدة</span><span class="en" lang="en">Help</span></p><h2 id="hT"><span class="ar" lang="ar">كيف تستخدم النموذج التجريبي</span><span class="en" lang="en">How to use this demo</span></h2></div><button type="button" class="x" data-act="close" data-l="إغلاق|Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <ul>
+   <li><span class="ar" lang="ar"><b>الجولة الموجهة:</b> ست خطوات في ثلاث دقائق. في كل خطوة مهمة واحدة، وبعد إنجازها يظهر زر «التالي» في الدليل أعلى الشاشة.</span><span class="en" lang="en"><b>Guided tour:</b> six steps in three minutes. Each step has one task; once it's done, a “Next” button appears in the guide at the top.</span></li>
+   <li><span class="ar" lang="ar"><b>الاستكشاف الحر:</b> تنقّل بين الشاشات من قائمة الخطوات، واضغط «ما هذه الشاشة؟» للشرح.</span><span class="en" lang="en"><b>Explore on your own:</b> move between screens from the steps list, and press "What is this screen?" for an explanation.</span></li>
+   <li><span class="ar" lang="ar"><b>«مصدر»:</b> يفتح مصدر الرقم وصفحته وتاريخ الاطلاع عليه.</span><span class="en" lang="en"><b>"source":</b> opens the number's source, page and access date.</span></li>
+   <li><span class="ar" lang="ar"><b>الكلمات المنقّطة:</b> اضغطها لتعريف المصطلح.</span><span class="en" lang="en"><b>Dotted words:</b> press them for a definition.</span></li>
+   <li><span class="ar" lang="ar"><b>اللغة والمظهر:</b> من أعلى الشاشة، ويُحفظ اختيارك.</span><span class="en" lang="en"><b>Language and theme:</b> at the top of the screen; your choice is remembered.</span></li>
+  </ul>
+  <p class="note"><span class="ar" lang="ar">الأرقام من مصادر رسمية منشورة حتى 2 ديسمبر 2026. الأسماء والأوقات أمثلة توضيحية، ولا توجد بيانات شخصية. هذا نموذج للعرض وليس النظام التشغيلي: تقرير الفائدة وحده مبني هنا، ورفع الملفات محاكاة لا تُرسل أي ملف.</span><span class="en" lang="en">Figures come from official sources published up to 2 Dec 2026. Names and times are illustrative; there is no personal data. This is a demonstration, not the production system: only the interest-rate report is built here, and uploads are simulated and send no file.</span></p>
+  <div class="row"><button type="button" class="btn p" data-act="tour"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span class="ar" lang="ar">ابدأ الجولة الموجهة</span><span class="en" lang="en">Start the guided tour</span></button><button type="button" class="btn" data-act="close"><span class="ar" lang="ar">إغلاق</span><span class="en" lang="en">Close</span></button></div>
+ </div>
+</dialog>
+
+<div id="tip" role="tooltip" hidden><b id="tipT"></b><span id="tipD"></span></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const D=document.documentElement,$=id=>document.getElementById(id),qa=(s,r=document)=>[...r.querySelectorAll(s)];
+const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L=D.lang==='en'?'en':'ar';
+const t=o=>o==null?'':typeof o==='object'?o[L]:String(o);
+const tt=(ar,en)=>L==='ar'?ar:en;
+const nf=(n,d=1)=>Number(n).toLocaleString('en-US',{maximumFractionDigits:d});
+const I=(n,c='')=>`<svg class="ico ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- sources ---------- */
+const FS='https://media.mof.gov.eg/mof-prd/albyan_almaly_llsnt_almalyt_2026_2027_0431c53047.pdf',IMF='https://www.imf.org/-/media/files/publications/cr/2026/english/1egyea2026002.pdf';
+const S={
+fs43:{t:{ar:'البيان المالي لمشروع موازنة 2026/2027',en:'Financial Statement, draft budget FY2026/27'},m:{ar:'وزارة المالية · ص 43، جدول الافتراضات الاقتصادية',en:'Ministry of Finance · p.43, macroeconomic assumptions table'},q:{ar:'متوسط أسعار الفائدة على الأذون والسندات 18.0% (تقدير 2025/2026: 22.0%) · سعر الصرف 47.0 جنيهًا للدولار (تقدير 2025/2026: 49.0) · النمو 5.4% · التضخم 9.3%.',en:'Average interest rate on T-bills and bonds 18.0% (FY2025/26 estimate: 22.0%) · exchange rate EGP 47.0 per dollar (FY2025/26 estimate: 49.0) · growth 5.4% · inflation 9.3%.'},u:FS},
+fs69:{t:{ar:'البيان المالي لمشروع موازنة 2026/2027',en:'Financial Statement, draft budget FY2026/27'},m:{ar:'وزارة المالية · ص 69، إيرادات مشروع الموازنة؛ والفوائد ص 89',en:'Ministry of Finance · p.69, draft budget revenue; interest on p.89'},q:{ar:'إجمالي إيرادات الموازنة العامة للدولة 4,055 مليار جنيه، والفوائد 2,419.8 مليار جنيه. النسبة 59.7% من حسابنا.',en:'Total state-budget revenue EGP 4,055bn; interest EGP 2,419.8bn. The 59.7% ratio is our calculation.'},u:FS},
+fs89:{t:{ar:'البيان المالي لمشروع موازنة 2026/2027',en:'Financial Statement, draft budget FY2026/27'},m:{ar:'وزارة المالية · ص 89، مخاطر ارتفاع تكلفة التمويل',en:'Ministry of Finance · p.89, risks from higher financing costs'},q:{ar:'كل نقطة مئوية ارتفاعًا في متوسط الفائدة تزيد فوائد الدين المحلي بنحو 120 مليار جنيه، ويرتفع العجز من 4.9% إلى 5.1% من الناتج (5.4% عند نقطتين). وكل جنيه انخفاضًا في سعر الصرف يزيد فوائد الدين بالعملة الأجنبية بنحو 5 مليارات جنيه.',en:'Each percentage point on the average rate adds about EGP 120bn to domestic-debt interest, and the deficit rises from 4.9% to 5.1% of GDP (5.4% at two points). Each pound of depreciation adds about EGP 5bn to foreign-currency-debt interest.'},u:FS},
+fs88:{t:{ar:'البيان المالي لمشروع موازنة 2026/2027',en:'Financial Statement, draft budget FY2026/27'},m:{ar:'وزارة المالية · ص 85، حساسية الإيرادات للنمو',en:'Ministry of Finance · p.85, revenue sensitivity to growth'},q:{ar:'الإيرادات الضريبية 14.4% من الناتج في الموازنة، وتنخفض إلى 13.8% إذا جاء النمو أقل بنحو نقطة.',en:'Tax revenue is 14.4% of GDP in the budget, falling to 13.8% if growth comes in about one point lower.'},u:FS},
+mefp:{t:{ar:'مذكرة السياسات الاقتصادية والمالية',en:'Memorandum of Economic and Financial Policies'},m:{ar:'صندوق النقد الدولي، التقرير القطري 26/224، الفقرة 10، ص 94',en:'IMF Country Report 26/224, ¶10, p.94'},q:{ar:'يفترض مشروع موازنة 2026/2027 سعرًا للنفط في حدود 75 دولارًا للبرميل.',en:'The draft FY2026/27 budget assumes oil at around $75 a barrel.'},u:IMF},
+auction:{t:{ar:'نتيجة مزاد أذون الخزانة لأجل 364 يومًا',en:'364-day T-bill auction result'},m:{ar:'مزاد 26 نوفمبر 2026، تقرير صحفي عن النتيجة',en:'Auction of 26 Nov 2026, press report of the result'},q:{ar:'متوسط العائد المقبول 26.351%.',en:'Average accepted yield 26.351%.'},u:'https://edgeconsultancykw.com/egypt-accepts-egp-87-19-billion-t-bills-364-day-yield-rises-26-351-percent/'},
+fx:{t:{ar:'سعر صرف الجنيه مقابل الدولار',en:'Egyptian pound against the dollar'},m:{ar:'إغلاق 30 نوفمبر 2026',en:'Close, 30 Nov 2026'},q:{ar:'54.43 للشراء و54.53 للبيع.',en:'54.43 buy, 54.53 sell.'},u:'https://en.amwalalghad.com/egyptian-pound-at-54-43-54-53-against-dollar-at-mondays-close-30-nov-2026/'},
+cpi:{t:{ar:'التضخم في الحضر',en:'Urban inflation'},m:{ar:'أكتوبر 2026',en:'October 2026'},q:{ar:'التضخم السنوي في الحضر 12.7%.',en:'Annual urban inflation 12.7%.'},u:'https://enterpriseam.com/egypt/2026/11/10/egypts-urban-inflation-slowed-to-12-7-in-october-despite-non-food-momentum/'},
+imf:{t:{ar:'المراجعة السابعة لتسهيل الصندوق الممدد',en:'Seventh review of the Extended Fund Facility'},m:{ar:'صندوق النقد الدولي، التقرير القطري 26/224، الجدول 3، يوليو 2026',en:'IMF Country Report 26/224, Table 3, July 2026'},q:{ar:'النمو 4.4% · التضخم 15.8% · العجز 7.1% من الناتج بأساس الاستحقاق · الفائض الأولي 5.0%.',en:'Growth 4.4% · inflation 15.8% · deficit 7.1% of GDP on an accrual basis · primary surplus 5.0%.'},u:IMF},
+imfbox:{t:{ar:'السيناريو السلبي لصندوق النقد',en:'IMF downside scenario'},m:{ar:'صندوق النقد الدولي، التقرير القطري 26/224، الإطار 1، ص 20 و21',en:'IMF Country Report 26/224, Box 1, pp.20–21'},q:{ar:'في السيناريو السلبي يبلغ سعر برنت 103 دولارات للبرميل.',en:'In the downside scenario Brent is at $103 a barrel.'},u:IMF},
+fitch:{t:{ar:'تقييم وكالة فيتش لمصر',en:'Fitch rating review of Egypt'},m:{ar:'أكتوبر 2026، عبر الأهرام أونلاين',en:'October 2026, via Ahram Online'},q:{ar:'النمو 4.7% · التضخم 12.3% · برنت 79 دولارًا · عجز الحكومة العامة 5.8%.',en:'Growth 4.7% · inflation 12.3% · Brent $79 · general-government deficit 5.8%.'},u:'https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=578506'},
+brent:{t:{ar:'سعر خام برنت مقابل افتراض الموازنة',en:'Brent price against the budget assumption'},m:{ar:'سبتمبر وأكتوبر 2026، Middle East Observer · في التشغيل الفعلي يُحدَّث يوميًا من إدارة معلومات الطاقة الأمريكية',en:'Sep–Oct 2026, Middle East Observer · in production, updated daily from the US EIA'},q:{ar:'افتراض 75 دولارًا للبرميل يواجه أسعارًا قرب 100 دولار.',en:'A $75 assumption faces prices near $100.'},u:'https://meobserver.news/energy/2026/10/08/egypts-75-oil-assumption-faces-a-100-reality/'},
+mfr:{t:{ar:'التقرير المالي الشهري',en:'Monthly Financial Report'},m:{ar:'وزارة المالية، نوفمبر 2026، جداول المؤشرات المالية',en:'Ministry of Finance, November 2026, fiscal indicator tables'},q:{ar:'الفوائد من يوليو إلى سبتمبر 2026: 31.2% من الاعتماد، مقابل 30.3% في الفترة نفسها من العام السابق.',en:'Interest, Jul–Sep 2026: 31.2% of the allocation, against 30.3% in the same period a year earlier.'},u:'https://mof.gov.eg/en/financial-data/financial-performance-indicators/monthly-financial-report?year=2026&month=11'},
+bulletin:{t:{ar:'نشرة دين أجهزة الموازنة',en:'Budget Sector Debt Bulletin'},m:{ar:'وزارة المالية، يونيو 2026',en:'Ministry of Finance, June 2026'},q:{ar:'سند دولي بقيمة 2 مليار دولار يستحق في 31 يناير 2027 · متوسط أجل الإصدارات الجديدة 1.1 سنة.',en:'A $2bn Eurobond matures on 31 Jan 2027 · new issuance averages 1.1 years to maturity.'},u:'https://mof.gov.eg/en/financial-data/budget-agencies-debt-management/budget-sector-debt-bulletin/budget-sector-debt-bulletin'}
+};
+const cite=(k,lng,id)=>k?`<button type="button" class="cite" data-s="${k}"${id?` id="${id}"`:''}>${I('doc')}<span>${lng?(lng==='ar'?'مصدر':'source'):tt('مصدر','source')}</span></button>`:'';
+
+/* ---------- glossary ---------- */
+const G={
+avg:{t:{ar:'متوسط الفائدة على الأذون والسندات',en:'Average rate on T-bills and bonds'},d:{ar:'افتراض الموازنة لمتوسط الفائدة على أذون الخزانة والسندات معًا: 18% (البيان المالي، ص 43). ليس عائد أذون العام، ولا تكلفة كل الدين.',en:'The budget’s assumed average rate on T-bills and bonds together: 18% (Financial Statement, p.43). It is not the 1-year T-bill yield, nor the cost of all debt.'}},
+pp:{t:{ar:'نقطة مئوية',en:'Percentage point'},d:{ar:'الفرق بين نسبتين مئويتين: من 18% إلى 19% ارتفاع بنقطة واحدة.',en:'The difference between two percentages: going from 18% to 19% is a rise of one point.'}},
+reprice:{t:{ar:'إعادة التسعير',en:'Repricing'},d:{ar:'حين يستحق دين قديم ويُعاد إصداره بالفائدة الجديدة. لذلك يظهر أثر ارتفاع الفائدة تدريجيًا، لا دفعة واحدة.',en:'When maturing debt is reissued at the new rate. That is why a rate rise shows up gradually, not all at once.'}},
+cash:{t:{ar:'الأساس النقدي',en:'Cash basis'},d:{ar:'يسجّل الإيراد والمصروف عند تحصيله أو دفعه فعلًا. هو أساس موازنة الوزارة.',en:'Records revenue and spending when the cash actually moves. The Ministry’s budget uses it.'}},
+accrual:{t:{ar:'أساس الاستحقاق',en:'Accrual basis'},d:{ar:'يسجّل الإيراد والمصروف عند نشوء الالتزام، أيًا كان موعد الدفع. يستخدمه صندوق النقد.',en:'Records revenue and spending when the obligation arises, whenever the cash moves. The IMF uses it.'}},
+gg:{t:{ar:'الحكومة العامة',en:'General government'},d:{ar:'نطاق أوسع من أجهزة الموازنة، يضم جهات حكومية أخرى خارجها. تستخدمه فيتش.',en:'A wider scope than the budget sector, adding government bodies outside the budget. Fitch uses it.'}},
+primary:{t:{ar:'الفائض الأولي',en:'Primary surplus'},d:{ar:'الإيرادات ناقص المصروفات من دون الفوائد. لأنه يستبعد الفوائد يصلح للمقارنة بين الوزارة والصندوق: 5.0% لدى الاثنين.',en:'Revenue minus spending, leaving out interest. Because it leaves interest out, it compares cleanly between the Ministry and the IMF: 5.0% at both.'}},
+official:{t:{ar:'معامل رسمي',en:'Official coefficient'},d:{ar:'رقم منشور في البيان المالي للموازنة (ص 89): كل نقطة فائدة ≈ 120 مليار جنيه، وكل جنيه في سعر الصرف ≈ 5 مليارات جنيه.',en:'A figure published in the budget’s Financial Statement (p.89): each rate point ≈ EGP 120bn; each pound of depreciation ≈ EGP 5bn.'}},
+unofficial:{t:{ar:'معامل غير رسمي',en:'Unofficial coefficient'},d:{ar:'لا ينشر البيان المالي معاملًا لأثر النفط. هذا تقدير منقول عن الصحافة (3 إلى 4.5 مليار جنيه لكل دولار)، نعرضه معلَّمًا ولا نخلطه بالأرقام الرسمية.',en:'The Financial Statement publishes no oil coefficient. This is a press-reported estimate (EGP 3–4.5bn per dollar), shown labelled and never mixed with official figures.'}},
+vintage:{t:{ar:'إصدار التقدير',en:'Vintage'},d:{ar:'تاريخ صدور التقدير. يحفظ السجل كل إصدار، فيمكن مقارنة ما قالته الجهة نفسها في أوقات مختلفة.',en:'When an estimate was published. The ledger keeps every vintage, so you can compare what the same institution said at different times.'}}
+};
+const rich=o=>esc(t(o)).replace(/\[\[(\w+)(?:\|([^\]]+))?\]\]/g,(m,k,lab)=>G[k]?`<button type="button" class="term" data-g="${k}">${lab||esc(t(G[k].t))}</button>`:m);
+
+/* ---------- steps ---------- */
+const STEPS=[
+{id:'ask',t:{ar:'اسأل',en:'Ask'},q:{ar:'اكتب سؤالك أو اختر موضوعًا',en:'Type a question or pick a topic'},
+ see:{ar:'اكتب سؤالًا أو اختر موضوعًا، فتبحث البوصلة في مكتبة مصادرها وتكتب التقرير.',en:'Type a question or pick a topic, and the Compass searches its source library and writes the report.'},
+ try:{ar:'اضغط «أنشئ التقرير».',en:'Press “Build the report”.'},
+ ok:{ar:'التقرير جاهز: بُني في ست مراحل، وطابق المدقق كل رقم بمصدره.',en:'The report is ready: built in six stages, with every number matched to its source.'},
+ hint:{ar:'اضغط هنا',en:'Press here'},spot:'#buildBtn'},
+{id:'report',t:{ar:'اقرأ التقرير وعدّله',en:'Read and edit the report'},q:{ar:'11 جزءًا بالعربية والإنجليزية',en:'11 parts, Arabic and English'},
+ see:{ar:'تقرير من 11 جزءًا بالعربية والإنجليزية، ولكل رقم مصدره. يمكن تعديل كل قسم وحده.',en:'An 11-part report in Arabic and English, every number sourced. Each section can be edited on its own.'},
+ try:{ar:'اضغط «إعادة توليد» في الملخص التنفيذي.',en:'Press “Regenerate” on the Executive summary.'},
+ ok:{ar:'تغيّر هذا القسم وحده، وبقيت أرقامه كما هي. التالي: من أين جاءت الأرقام؟',en:'Only that section changed, and its numbers stayed the same. Next: where do the numbers come from?'},
+ hint:{ar:'جرّب هنا',en:'Try here'},spot:'#sec-sum [data-a="regen"]'},
+{id:'alert',t:{ar:'لوحة الإنذار المبكر',en:'Early-warning dashboard'},q:{ar:'ما الذي ابتعد عن الموازنة؟',en:'What has drifted from the budget?'},
+ see:{ar:'تقارن اللوحة افتراضات الموازنة بالسوق يوميًا، ومنها جاءت فجوة 8.35 نقطة في التقرير.',en:'The dashboard compares budget assumptions with the market every day. The report’s 8.35-point gap comes from here.'},
+ try:{ar:'اضغط «مصدر» بجوار 26.35%.',en:'Press “source” next to 26.35%.'},
+ ok:{ar:'لكل رقم مصدر وصفحة وتاريخ اطلاع.',en:'Every number has a source, a page and an access date.'},
+ hint:{ar:'جرّب هنا',en:'Try here'},spot:'#citeMarket'},
+{id:'evidence',t:{ar:'الأدلة عبر الزمن',en:'Evidence over time'},q:{ar:'ماذا قالت كل جهة، ومتى؟',en:'What did each institution say, and when?'},
+ see:{ar:'يحفظ السجل ما قالته كل جهة ومتى، فيقارن التقديرات بعضها ببعض وعبر الزمن.',en:'The ledger keeps what each institution said and when, so estimates can be compared with each other and over time.'},
+ try:{ar:'اختر «الفائدة عبر الزمن».',en:'Choose “Rates over time”.'},
+ ok:{ar:'افترضت الموازنة تراجع الفائدة من 22% إلى 18%، والسوق عند 26.35%. هذه المقارنة هي الجزء 4 من التقرير.',en:'The budget assumed rates would fall from 22% to 18%; the market is at 26.35%. This comparison is part 4 of the report.'},
+ hint:{ar:'اختر هذا',en:'Pick this'},spot:'[data-li="4"]'},
+{id:'impact',t:{ar:'الأثر والسيناريوهات',en:'Impact and scenarios'},q:{ar:'كم يكلّف، وفي أي سيناريو؟',en:'What does it cost, in which scenario?'},
+ see:{ar:'تحسب البوصلة الكلفة بمعاملات الوزارة المنشورة، لا بالنموذج اللغوي.',en:'The Compass costs the impact with the Ministry’s published coefficients, not with the language model.'},
+ try:{ar:'اختر سيناريو «معاكس».',en:'Choose the “Adverse” scenario.'},
+ ok:{ar:'مع نقطتين تتضاعف كلفة السنة الأولى. هذه السيناريوهات هي الجزء 7 من التقرير.',en:'At two points the year-1 cost doubles. These scenarios are part 7 of the report.'},
+ hint:{ar:'اختر هذا',en:'Pick this'},spot:'[data-sc="adv"]'},
+{id:'approve',t:{ar:'الاعتماد',en:'Approval'},q:{ar:'لا يخرج شيء دون توقيع بشري',en:'Nothing leaves without a human sign-off'},
+ see:{ar:'لا يخرج التقرير دون اعتماد بشري، وكل خطوة تُحفظ في سجل لا يُعدَّل.',en:'The report doesn’t leave without human approval, and every step goes into a log that can’t be edited.'},
+ try:{ar:'اضغط زر الاعتماد ثلاث مرات: المحلل، ثم المراجع، ثم المعتمد.',en:'Press the approval button three times: analyst, reviewer, then approver.'},
+ ok:{ar:'اعتُمد التقرير، وخطواتك كلها في سجل التدقيق.',en:'The report is approved, and all your steps are in the audit log.'},
+ hint:{ar:'اضغط هنا',en:'Press here'},spot:'#advance'}
+];
+const IDS=STEPS.map(s=>s.id),N=STEPS.length;
+let mode=null,view='welcome';const done=new Array(N).fill(0);
+const idx=()=>IDS.indexOf(view);
+const C=id=>complete(IDS.indexOf(id));
+
+/* ---------- audit log ---------- */
+const WHO={sys:{ar:'النظام',en:'System'},an:{ar:'محلل مالي (مثال)',en:'Financial analyst (example)'},rv:{ar:'رئيس قسم التحليل (مثال)',en:'Head of analysis (example)'},ap:{ar:'رئيس الوحدة (مثال)',en:'Head of unit (example)'}};
+const A=[
+{w:{ar:'26 نوفمبر 2026 · 16:05',en:'26 Nov 2026 · 16:05'},by:'sys',x:{ar:'جلب آلي: نتيجة مزاد أذون 364 يومًا (26.351%) مع المصدر وتاريخ الاطلاع',en:'Automatic collection: the 364-day T-bill auction result (26.351%) with its source and access date'}},
+{w:{ar:'26 نوفمبر 2026 · 16:06',en:'26 Nov 2026 · 16:06'},by:'sys',x:{ar:'لوحة الإنذار: تحويل مؤشر الفائدة إلى الأحمر، الفجوة 8.35 نقطة عن المتوسط المفترض',en:'Early-warning dashboard: interest-rate indicator turned red, an 8.35-point gap from the assumed average'}},
+{w:{ar:'2 ديسمبر 2026 · 10:12',en:'2 Dec 2026 · 10:12'},by:'sys',x:{ar:'جلب آلي: تحديث سجل التقديرات، صندوق النقد (يوليو 2026) وفيتش (أكتوبر 2026)',en:'Automatic collection: estimates ledger updated, IMF (Jul 2026) and Fitch (Oct 2026)'}}
+];
+let toastT;
+function log(by,x,quiet){const d=new Date(),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');A.push({w:{ar:'اليوم · '+hm,en:'Today · '+hm},by,x,me:1});renderLog();if(!quiet&&mode!=='tour')toast();}
+function toast(msg){const e=$('toast');e.innerHTML=I('check')+esc(msg||tt('سُجّل في سجل التدقيق','Recorded in the audit log'));e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200);}
+function renderLog(){$('log').innerHTML=A.slice().reverse().map(r=>`<li class="${r.me?'me':''}"><time>${esc(t(r.w))}</time><span>${r.me?`<span class="you">${tt('من جولتك','Your tour')}</span>`:''}<b>${esc(t(WHO[r.by]))}</b> · ${esc(t(r.x))}</span></li>`).join('');}
+
+/* ---------- 1 ask ---------- */
+const TOP=[
+{k:'rate',st:'ready',t:{ar:'أسعار الفائدة وخدمة الدين',en:'Interest rates and debt service'},s:{ar:'تقرير ولوحة إنذار مبكر',en:'Report and early-warning dashboard'},q:{ar:'ما أثر ارتفاع أسعار الفائدة على خدمة الدين في موازنة 2026/2027؟',en:'How do rising interest rates affect debt service in the FY2026/27 budget?'}},
+{k:'oil',st:'deep',t:{ar:'النفط والموازنة',en:'Oil and the budget'},s:{ar:'تقرير ولوحة مؤشرات',en:'Report and dashboard'},q:{ar:'ما أثر ارتفاع أسعار النفط العالمية على الموازنة العامة؟',en:'How do higher world oil prices affect the budget?'}},
+{k:'cbr',st:'gen',t:{ar:'رفع الفائدة ودعم الوقود',en:'Rate rises and fuel subsidies'},s:{ar:'تقرير التكلفة والعائد',en:'Cost-benefit report'},q:{ar:'ما تكلفة وعائد رفع الفائدة في مصر في ظل رفع دعم المنتجات البترولية؟',en:'What are the costs and benefits of raising rates in Egypt while fuel subsidies are removed?'}},
+{k:'com',st:'gen',t:{ar:'أسعار السلع العالمية',en:'Global commodity prices'},s:{ar:'الطاقة والغذاء والاقتصاد المصري',en:'Energy, food and Egypt’s economy'},q:{ar:'كيف تؤثر أسعار الطاقة والغذاء العالمية على الاقتصاد المصري؟',en:'How do global energy and food prices affect Egypt’s economy?'}},
+{k:'ext',st:'gen',t:{ar:'استدامة الدين الخارجي',en:'External-debt sustainability'},s:{ar:'تقرير مؤشرات',en:'Indicators report'},q:{ar:'ما مؤشرات استدامة الدين الخارجي لمصر؟',en:'What do Egypt’s external-debt sustainability indicators show?'}}];
+const TST={ready:{ar:'مبني في هذا النموذج',en:'Built in this demo'},deep:{ar:'حالة معمقة في النموذج الأولي',en:'In-depth case in the prototype'},gen:{ar:'تقرير من المكتبة في النموذج الأولي',en:'Library report in the prototype'}};
+const LIB=[
+{d:{ar:'البيان المالي لمشروع موازنة 2026/2027',en:'Financial Statement, FY2026/27 draft budget'},f:{ar:'سنوي',en:'Annual'},s:'fs43'},
+{d:{ar:'التقرير المالي الشهري',en:'Monthly Financial Report'},f:{ar:'شهري',en:'Monthly'},s:'mfr'},
+{d:{ar:'نشرة دين أجهزة الموازنة',en:'Budget Sector Debt Bulletin'},f:{ar:'ربع سنوي',en:'Quarterly'},s:'bulletin'},
+{d:{ar:'نتائج مزادات أذون الخزانة',en:'T-bill auction results'},f:{ar:'أسبوعي',en:'Weekly'},s:'auction'},
+{d:{ar:'سعر صرف الجنيه',en:'Exchange rate'},f:{ar:'يومي',en:'Daily'},s:'fx'},
+{d:{ar:'التضخم في الحضر',en:'Urban inflation'},f:{ar:'شهري',en:'Monthly'},s:'cpi'},
+{d:{ar:'صندوق النقد: التقرير القطري 26/224',en:'IMF Country Report 26/224'},f:{ar:'مع كل مراجعة',en:'Each review'},s:'imf'},
+{d:{ar:'تقييم فيتش لمصر',en:'Fitch rating review'},f:{ar:'مع كل تقييم',en:'Each review'},s:'fitch'},
+{d:{ar:'سعر خام برنت',en:'Brent crude price'},f:{ar:'يومي',en:'Daily'},s:'brent'}];
+const PIPE=[{ar:'تخطيط أجزاء التقرير الأحد عشر',en:'Plan the 11 report parts'},{ar:'البحث في مكتبة المصادر: 9 مستندات',en:'Search the source library: 9 documents'},{ar:'استخراج التقديرات ومقارنتها عبر الزمن',en:'Extract estimates and compare them over time'},{ar:'حساب الأثر بمعاملات الوزارة',en:'Cost the impact with the Ministry’s coefficients'},{ar:'الصياغة بالعربية والإنجليزية',en:'Draft in Arabic and English'},{ar:'التحقق: كل رقم يطابق مصدره',en:'Verify: every number matches its source'}];
+let topic='rate',qEdited=false,uploaded=0,built=0,pipeN=-1,pipeT=null,fmt='full';
+function topicQ(){return t(TOP.find(x=>x.k===topic).q);}
+function renderAsk(){
+ const qi=$('qIn');if(!qEdited)qi.value=topicQ();qi.setAttribute('aria-label',tt('سؤالك','Your question'));
+ $('topics').innerHTML=TOP.map(x=>`<button type="button" class="tp ${x.st}" data-tp="${x.k}" aria-pressed="${topic===x.k}"><b>${esc(t(x.t))}</b><small>${esc(t(x.s))}</small><span class="tps">${x.st==='ready'?I('check'):''}${esc(t(TST[x.st]))}</span></button>`).join('');
+ const tp=TOP.find(x=>x.k===topic),n=$('tNote');
+ if(tp.st!=='ready'){n.hidden=false;n.innerHTML=`${I('info')}<span>${tt('في النموذج الأولي يُكتب هذا التقرير من المكتبة نفسها وبالهيكل نفسه. في هذا النموذج التجريبي بُني تقرير الفائدة وحده.','In the prototype this report is written from the same library, in the same structure. In this demo only the interest-rate report is built.')}</span><button type="button" class="lnk" data-tp="rate">${tt('اختر موضوع الفائدة','Pick the interest-rate topic')}</button>`;}
+ else if(qEdited&&built){n.hidden=false;n.innerHTML=`${I('info')}<span>${tt('يعرض هذا النموذج تقرير الفائدة. في النموذج الأولي يُبنى التقرير لسؤالك من المكتبة نفسها.','This demo shows the interest-rate report. In the prototype the report is built for your question from the same library.')}</span>`;}
+ else n.hidden=true;
+ $('buildBtn').disabled=tp.st!=='ready';
+ qa('#optFmt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===fmt));
+ $('libRows').innerHTML=LIB.map(r=>`<tr><td><b>${esc(t(r.d))}</b></td><td><span class="how au">${I('refresh')}${tt('جلب آلي','Automatic')}</span></td><td>${esc(t(r.f))}</td><td>${tt('2 ديسمبر 2026','2 Dec 2026')}</td><td>${cite(r.s)}</td></tr>`).join('')+
+  (uploaded?`<tr class="upl"><td><b>${tt('تقرير مرفوع (محاكاة)','Uploaded report (simulated)')}</b><small>${tt('في التشغيل الفعلي يُقرأ ويُفهرس وتدخل تقديراته السجل.','In production it is read and indexed, and its estimates join the ledger.')}</small></td><td><span class="how up">${I('upload')}${tt('رفع المحلل','Analyst upload')}</span></td><td>${tt('عند الرفع','On upload')}</td><td>${tt('اليوم','Today')}</td><td>—</td></tr>`:'');
+ $('upBtn').disabled=!!uploaded;
+ renderPipe();
+}
+function renderPipe(){
+ const p=$('pipe');if(pipeN<0){p.hidden=true;return;}p.hidden=false;
+ const fin=pipeN>=PIPE.length;
+ p.innerHTML=`<ol>${PIPE.map((s,i)=>`<li class="${i<pipeN?'ok':i===pipeN?'cur':''}"><span class="pc">${i<pipeN?I('check'):i+1}</span>${esc(t(s))}</li>`).join('')}</ol>`+
+ (fin?`<div class="pdone">${I('check')}<span><b>${tt('التقرير جاهز.','The report is ready.')}</b> ${tt('11 جزءًا بالعربية والإنجليزية، ومعه لوحة مؤشرات وسيناريوهات.','11 parts in Arabic and English, with a dashboard and scenarios.')}</span><button type="button" class="btn p" id="openRep" data-act="goto" data-to="report">${I('doc')}${tt('افتح التقرير','Open the report')}</button></div>`:'');
+}
+function showPipe(){const p=$('pipe');if(p&&!p.hidden)setTimeout(()=>p.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}),60);}
+function build(){
+ if(TOP.find(x=>x.k===topic).st!=='ready')return;
+ clearInterval(pipeT);pipeN=0;renderPipe();showPipe();
+ log('an',{ar:'طلب تقرير «الفائدة وخدمة الدين» ('+(fmt==='full'?'تقرير كامل':'موجز للقيادة')+')',en:'Requested the report “Interest rates and debt service” ('+(fmt==='full'?'full report':'leadership brief')+')'},1);
+ const fin=()=>{pipeN=PIPE.length;built=1;renderAsk();showPipe();const o=$('openRep');if(o)o.focus({preventScroll:true});log('sys',{ar:'بناء التقرير: 6 مراحل، ومدقق الأرقام طابق كل رقم بمصدره',en:'Built the report: 6 stages; the number checker matched every number to its source'});C('ask');};
+ if(reduce){fin();return;}
+ pipeT=setInterval(()=>{pipeN++;if(pipeN>=PIPE.length){clearInterval(pipeT);fin();}else renderPipe();},420);
+}
+
+/* ---------- 2 alert ---------- */
+function renderAlert(){
+ const a=18/30*100,b=26.35/30*100;
+ $('hero').innerHTML=`<div class="h-top"><span class="st r">${I('alert')}${tt('فجوة مرتفعة','High gap')}</span><span class="when">${tt('تنبيه · 26 نوفمبر 2026، 16:06','Alert · 26 Nov 2026, 16:06')}</span></div>
+ <h2>${tt('متوسط الفائدة على الأذون والسندات','Average rate on T-bills and bonds')}</h2>
+ <div class="h-vals"><div class="hv"><small>${tt('افتراض الموازنة','Budget assumption')} ${cite('fs43')}</small><b>18%</b></div>
+ <div class="hv g"><small>${tt('الفجوة','Gap')}</small><b>${tt('8.35 نقطة','8.35 pts')}</b></div>
+ <div class="hv m"><small>${tt('عائد أذون العام، 26 نوفمبر','1-year T-bill yield, 26 Nov')} ${cite('auction',null,'citeMarket')}</small><b>26.35%</b></div></div>
+ <div class="dbl" aria-hidden="true"><i class="tr"></i><i class="seg2" style="--a:${a}%;--b:${b}%"></i><i class="pt b" style="--x:${a}%"></i><i class="pt m" style="--x:${b}%"></i><div class="ax"><span>0%</span><span>10%</span><span>20%</span><span>30%</span></div></div>
+ <div class="h-cost">${I('calc')}<p>${rich({ar:'الأثر: نحو 120 مليار جنيه لكل [[pp]] عند [[reprice]] الكاملة للدين، ويرتفع العجز من 4.9% إلى 5.1% من الناتج في العام نفسه.',en:'The impact: about EGP 120bn per [[pp|percentage point]] once the debt fully [[reprice|reprices]], and the same year’s deficit rises from 4.9% to 5.1% of GDP.'})} ${cite('fs89')}</p></div>
+ <p class="h-note">${rich({ar:'تنبيه منهجي: [[avg]] يخص الأذون والسندات معًا، فلا يُقارن مباشرة بعائد أذون العام؛ لكن اتساع الفرق مؤشر مبكر على اتجاه التكلفة.',en:'Method note: the budget’s [[avg|average rate]] covers T-bills and bonds together, so it is not directly comparable with the 1-year T-bill yield; but a widening gap is an early sign of where the cost is heading.'})}</p>`;
+ const TL=[
+ {l:{ar:'سعر الصرف (جنيه للدولار)',en:'Exchange rate (EGP per USD)'},b:'47',bs:'fs43',m:'54.5',mn:{ar:'إغلاق 30 نوفمبر',en:'Close, 30 Nov'},ms:'fx',s:'r',c:{ar:'نحو 37.5 مليار جنيه فوائد إضافية على الدين بالعملة الأجنبية (5 مليارات لكل جنيه).',en:'About EGP 37.5bn more interest on foreign-currency debt (EGP 5bn per pound).'},cs:'fs89',tag:'of'},
+ {l:{ar:'خام برنت (دولار للبرميل)',en:'Brent crude (USD per barrel)'},b:{ar:'نحو 75',en:'~75'},bs:'mefp',m:{ar:'نحو 100',en:'~100'},mn:{ar:'سبتمبر وأكتوبر 2026',en:'Sep–Oct 2026'},ms:'brent',s:'r',c:{ar:'75 إلى 113 مليار جنيه على مدار عام.',en:'EGP 75–113bn over a year.'},tag:'un'},
+ {l:{ar:'التضخم',en:'Inflation'},b:'9.3%',bs:'fs43',m:'12.7%',mn:{ar:'الحضر، أكتوبر',en:'Urban, October'},ms:'cpi',s:'a',c:{ar:'يؤثر في الحصيلة الاسمية وفي بنود مرتبطة بالأسعار.',en:'Affects nominal revenue and price-linked spending.'}},
+ {l:{ar:'النمو الحقيقي',en:'Real growth'},b:'5.4%',bs:'fs43',m:'4.4%',mn:{ar:'صندوق النقد، يوليو 2026',en:'IMF, Jul 2026'},ms:'imf',s:'a',c:{ar:'إذا قل النمو نحو نقطة، تنخفض الضرائب من 14.4% إلى 13.8% من الناتج.',en:'If growth is about a point lower, tax falls from 14.4% to 13.8% of GDP.'},cs:'fs88',tag:'of'}];
+ $('tiles').innerHTML=TL.map(x=>`<div class="card tile"><div class="h-top"><span class="lab">${esc(t(x.l))}</span><span class="st ${x.s}">${x.s==='r'?tt('فجوة مرتفعة','High gap'):tt('تحت المتابعة','Watching')}</span></div>
+ <div class="vals"><div><small>${tt('الموازنة','Budget')} ${cite(x.bs)}</small><b>${esc(t(x.b))}</b></div><div><small>${esc(t(x.mn))} ${cite(x.ms)}</small><b>${esc(t(x.m))}</b></div></div>
+ <p class="cost">${esc(t(x.c))} ${x.tag==='of'?`<span class="tag of">${tt('معامل رسمي','Official')}</span>`:x.tag==='un'?`<button type="button" class="term tag un" data-g="unofficial">${tt('معامل غير رسمي','Unofficial')}</button>`:''} ${cite(x.cs)}</p></div>`).join('');
+ const SG=[{i:'trend',h:{ar:'وتيرة إنفاق الفوائد أسرع من العام الماضي',en:'Interest spending is running faster than last year'},p:{ar:'بلغ الإنفاق على الفوائد 31.2% من الاعتماد السنوي في الربع الأول من 2026/2027، مقابل 30.3% في الفترة نفسها من العام السابق.',en:'Interest spending reached 31.2% of the annual allocation in Q1 of FY2026/27, against 30.3% a year earlier.'},s:'mfr'},
+ {i:'clock',h:{ar:'استحقاق خارجي قادم',en:'An external maturity is coming up'},p:{ar:'سند دولي بقيمة 2 مليار دولار يستحق في 31 يناير 2027، ومتوسط أجل الإصدارات الجديدة نحو 1.1 سنة.',en:'A $2bn Eurobond matures on 31 Jan 2027, and new issuance averages about 1.1 years to maturity.'},s:'bulletin'}];
+ $('signals').innerHTML=SG.map(x=>`<div class="card sig"><span class="si">${I(x.i)}</span><div><h3>${esc(t(x.h))}</h3><p>${esc(t(x.p))} ${cite(x.s)}</p></div></div>`).join('');
+}
+
+/* ---------- 3 evidence ---------- */
+const MOF={ar:'الموازنة (وزارة المالية)',en:'Budget (Ministry of Finance)'},JUN={ar:'يونيو 2026',en:'Jun 2026'},JUL={ar:'يوليو 2026',en:'Jul 2026'},OCT={ar:'أكتوبر 2026',en:'Oct 2026'},IMFn={ar:'صندوق النقد الدولي',en:'IMF'},FIT={ar:'فيتش',en:'Fitch'},AA={ar:'متوسط سنوي',en:'Annual average'};
+const LG=[
+{k:{ar:'النمو',en:'Growth'},rows:[[MOF,JUN,5.4,'5.4%','—','fs43'],[IMFn,JUL,4.4,'4.4%','—','imf'],[FIT,OCT,4.7,'4.7%','—','fitch']],
+ sp:{ar:'المدى نقطة واحدة. افتراض الموازنة أعلى التقديرات، وقد وُضع قبل صدمة الأسعار الأخيرة.',en:'A one-point range. The budget assumption is the highest, and it was set before the latest price shock.'}},
+{k:{ar:'التضخم',en:'Inflation'},rows:[[MOF,JUN,9.3,'9.3%',AA,'fs43'],[IMFn,JUL,15.8,'15.8%',AA,'imf'],[FIT,OCT,12.3,'12.3%',AA,'fitch']],
+ sp:{ar:'المدى 6.5 نقطة. تقدير الموازنة سابق لصدمة الأسعار، والتضخم الفعلي في الحضر 12.7% في أكتوبر.',en:'A 6.5-point range. The budget estimate predates the price shock; actual urban inflation was 12.7% in October.'}},
+{k:{ar:'العجز الكلي',en:'Overall deficit'},nc:1,rows:[[MOF,JUN,4.9,'4.9%',{ar:'نقدي، أجهزة الموازنة',en:'Cash, budget sector'},'fs89'],[IMFn,JUL,7.1,'7.1%',{ar:'استحقاق',en:'Accrual'},'imf'],[FIT,OCT,5.8,'5.8%',{ar:'الحكومة العامة',en:'General government'},'fitch']],
+ sp:{ar:'الأسس مختلفة، فلا تُقارن الأرقام مباشرة: [[cash]] لدى الوزارة، و[[accrual]] لدى الصندوق، ونطاق [[gg]] لدى فيتش. لذلك تقارن البوصلة [[primary]]، وهو 5.0% لدى الوزارة والصندوق معًا.',en:'The bases differ, so the numbers are not directly comparable: the Ministry uses a [[cash|cash basis]], the IMF an [[accrual|accrual basis]], and Fitch a [[gg|general-government]] scope. That is why the Compass compares the [[primary|primary surplus]], which is 5.0% at both the Ministry and the IMF.'}},
+{k:{ar:'برنت',en:'Brent'},mk:100,rows:[[{ar:'الموازنة (مذكرة السياسات)',en:'Budget (policy memorandum)'},JUL,75,{ar:'نحو 75 دولارًا',en:'about $75'},{ar:'افتراض',en:'Assumption'},'mefp'],[FIT,OCT,79,{ar:'79 دولارًا',en:'$79'},{ar:'توقع',en:'Forecast'},'fitch'],[{ar:'صندوق النقد (سيناريو سلبي)',en:'IMF (downside scenario)'},JUL,103,{ar:'103 دولارات',en:'$103'},{ar:'سيناريو',en:'Scenario'},'imfbox']],
+ sp:{ar:'سعر السوق في سبتمبر وأكتوبر قرب 100 دولار، أي قرب السيناريو السلبي للصندوق لا قرب افتراض الموازنة.',en:'The market price in Sep–Oct was near $100: close to the IMF downside scenario, not to the budget assumption.'},ss:'brent'},
+{k:{ar:'الفائدة عبر الزمن',en:'Rates over time'},tm:1,rows:[[{ar:'تقدير 2025/2026 (البيان المالي)',en:'FY2025/26 estimate (Financial Statement)'},JUN,22,'22%',{ar:'متوسط الأذون والسندات',en:'Average, bills and bonds'},'fs43',{ar:'تقدير 25/26',en:'FY25/26 est.'}],[{ar:'افتراض موازنة 2026/2027',en:'FY2026/27 budget assumption'},JUN,18,'18%',{ar:'متوسط الأذون والسندات',en:'Average, bills and bonds'},'fs43',{ar:'افتراض 26/27',en:'FY26/27 budget'}],[{ar:'عائد أذون العام في السوق',en:'1-year T-bill yield, market'},{ar:'26 نوفمبر 2026',en:'26 Nov 2026'},26.35,'26.35%',{ar:'أذون 364 يومًا',en:'364-day bills'},'auction',{ar:'السوق، نوفمبر',en:'Market, Nov'}]],
+ sp:{ar:'بُنيت الموازنة على توقع تراجع الفائدة: قدّر البيان المالي متوسط 2025/2026 بنحو 22% وافترض 18% لعام 2026/2027، لكن عائد أذون العام بلغ 26.35% في نوفمبر. ينقل التقرير هذه المقارنة إلى قسم «ما ورد في الدراسات السابقة». تنبيه: عائد أذون العام ليس مقياسًا مماثلًا لمتوسط الأذون والسندات.',en:'The budget was built on an expected fall in rates: the Financial Statement estimated the FY2025/26 average at about 22% and assumed 18% for FY2026/27, yet the 1-year T-bill yield reached 26.35% in November. The report carries this comparison into “What earlier studies said”. Note: the 1-year yield is not a like-for-like measure of the bills-and-bonds average.'}}
+];
+let lk=0;
+function renderLedger(){
+ $('filters').innerHTML=LG.map((g,i)=>`<button type="button" data-li="${i}" aria-pressed="${i===lk}">${g.tm?I('clock'):''}${esc(t(g.k))}</button>`).join('');
+ const g=LG[lk],vs=g.rows.map(r=>r[2]).concat(g.mk?[g.mk]:[]),mn=Math.min(...vs),mx=Math.max(...vs),pad=(mx-mn)*.18||1,lo=mn-pad,hi=mx+pad,x=v=>((v-lo)/(hi-lo)*100).toFixed(1);
+ $('strip').innerHTML=`<div class="strip${g.nc?' nc':''}" aria-hidden="true"><i class="tr"></i>${g.rows.map((r,i)=>`<i class="d c${i}" style="--x:${x(r[2])}%"></i><span class="dl" style="--x:${x(r[2])}%">${esc(t(r[3]))}${r[6]?`<small>${esc(t(r[6]))}</small>`:''}</span>`).join('')}${g.mk?`<i class="mkr" style="--x:${x(g.mk)}%"></i><span class="ml" style="--x:${x(g.mk)}%">${tt('السوق: نحو 100','Market: about 100')}</span>`:''}</div>${g.nc?`<p class="nc-cap">${I('alert')}${tt('أسس قياس مختلفة: لا تُقارن هذه الأرقام مباشرة','Different bases: these numbers are not directly comparable')}</p>`:''}${g.tm?`<p class="tm-cap">${I('clock')}${tt('اقرأ الاتجاه من التسميات: توقعت الموازنة هبوط الفائدة من 22% إلى 18%، لكن السوق صعد إلى 26.35%.','Read the direction from the labels: the budget expected rates to fall from 22% to 18%, but the market rose to 26.35%.')}</p>`:''}`;
+ $('ledger').innerHTML=g.rows.map((r,i)=>`<tr><td><span class="who"><i class="c${i}"></i>${esc(t(r[0]))}</span></td><td>${esc(t(r[1]))}</td><td><b>${esc(t(r[3]))}</b></td><td>${esc(t(r[4]))}</td><td>${cite(r[5])}</td></tr>`).join('');
+ $('spread').innerHTML=`${I('info')}<p>${rich(g.sp)} ${g.ss?cite(g.ss):''}</p>`;
+ spot();
+}
+
+/* ---------- 4 impact ---------- */
+const GDP=24506,PP=2204.1/0.18/100,CI=['shock','r1','r2','r3','fx','oil'],DEF={shock:1,r1:64,r2:16,r3:16,fx:7.5,oil:25};
+const CL={shock:{ar:'ارتفاع الفائدة',en:'Rate rise'},r1:{ar:'إعادة التسعير، السنة الأولى',en:'Repricing, year 1'},r2:{ar:'إعادة التسعير، السنة الثانية',en:'Repricing, year 2'},r3:{ar:'إعادة التسعير، السنة الثالثة',en:'Repricing, year 3'},fx:{ar:'انخفاض الجنيه',en:'Pound depreciation'},oil:{ar:'زيادة برنت',en:'Brent increase'}};
+const unit=(k,v)=>k==='shock'?tt(nf(v,2)+' نقطة',nf(v,2)+' pt'):k==='fx'?tt(nf(v)+' جنيه','EGP '+nf(v)):k==='oil'?tt(v+' دولارًا','$'+v):v+'%';
+const SC=[
+{k:'base',t:{ar:'الأساس: السوق اليوم',en:'Base: today’s market'},d:{ar:'نقطة فائدة · الجنيه 54.5 · برنت 100',en:'1 rate point · EGP 54.5 · Brent $100'},v:{shock:1,fx:7.5,oil:25}},
+{k:'adv',t:{ar:'معاكس',en:'Adverse'},d:{ar:'نقطتان · الجنيه 54.5 · برنت 103 كسيناريو الصندوق السلبي',en:'2 points · EGP 54.5 · Brent $103, as in the IMF downside'},v:{shock:2,fx:7.5,oil:28}},
+{k:'sev',t:{ar:'حاد',en:'Severe'},d:{ar:'4 نقاط · الجنيه 59 · برنت 103',en:'4 points · EGP 59 · Brent $103'},v:{shock:4,fx:12,oil:28}}];
+function cost(v){const a=v.r1/100,b=v.r2/100,c=v.r3/100,s=v.shock;return{y1:s*PP*a/2,y2:s*PP*(a+b/2),y3:s*PP*(a+b+c/2),full:s*120,fxc:v.fx*5,oL:v.oil*3,oH:v.oil*4.5};}
+const vals=()=>Object.fromEntries(CI.map(i=>[i,+$(i).value]));
+function renderCalc(){
+ const v=vals();CI.forEach(k=>$('o-'+k).textContent=unit(k,v[k]));
+ const {y1,y2,y3,full,fxc,oL,oH}=cost(v);
+ const mx=Math.max(1,y1,y2,y3,full,fxc,oH),w=n=>(n/mx*100).toFixed(1)+'%',pg=n=>nf(n/GDP*100,2);
+ $('kpis').innerHTML=`<div class="kpi hi"><small>${tt('الفائدة: السنة الأولى','Interest: year 1')}</small><b>${nf(y1)}</b><span>${tt('مليار جنيه · '+pg(y1)+'% من الناتج','EGP bn · '+pg(y1)+'% of GDP')}</span></div><div class="kpi"><small>${tt('عند إعادة التسعير الكاملة','At full repricing')}</small><b>${nf(full)}</b><span>${tt('مليار جنيه · '+pg(full)+'% من الناتج','EGP bn · '+pg(full)+'% of GDP')}</span></div>`;
+ const row=(lab,val,cls,txt,stt)=>`<div class="br ${cls||''}"><span>${lab}</span><span class="bt"><i style="--w:${w(val)}${stt!=null?';--s:'+w(stt):''}"></i></span><b class="bv">${txt||nf(val)}</b></div>`;
+ $('bars').innerHTML=`<div class="bg"><div class="bg-h"><b>${tt('الفائدة على الدين المحلي','Interest on domestic debt')}</b><button type="button" class="term tag of" data-g="official">${tt('معامل رسمي','Official coefficient')}</button><span class="tag il">${tt('جدول توضيحي','Illustrative schedule')}</span></div>
+ ${row(tt('السنة الأولى','Year 1'),y1)}${row(tt('السنة الثانية','Year 2'),y2)}${row(tt('السنة الثالثة','Year 3'),y3)}${row(tt('إعادة تسعير كاملة','Full repricing'),full,'full')}</div>
+ <div class="bg"><div class="bg-h"><b>${tt('سعر الصرف: فوائد الدين الخارجي','Exchange rate: foreign-debt interest')}</b><button type="button" class="term tag of" data-g="official">${tt('معامل رسمي','Official coefficient')}</button></div>${row(tt('أثر عام كامل','Full-year effect'),fxc,'fx')}</div>
+ <div class="bg"><div class="bg-h"><b>${tt('النفط','Oil')}</b><button type="button" class="term tag un" data-g="unofficial">${tt('معامل غير رسمي','Unofficial coefficient')}</button></div>${row(tt('نطاق على مدار عام','Range over a year'),oH-oL,'oil',tt(nf(oL,0)+' إلى '+nf(oH,0),nf(oL,0)+'–'+nf(oH,0)),oL)}</div>`;
+ $('calcNote').innerHTML=`${rich({ar:'وفق البيان المالي يرتفع عجز العام نفسه إلى 5.1% من الناتج عند نقطة واحدة، و5.4% عند نقطتين.',en:'Per the Financial Statement, the same year’s deficit rises to 5.1% of GDP at one point, and 5.4% at two.'})} ${cite('fs89')} ${rich({ar:'الأساس: فوائد الدين المحلي 2,204.1 مليار جنيه بمتوسط 18%. لا نضرب الفجوة كلها في 120، لأن الدين لا يُعاد تسعيره دفعة واحدة.',en:'Basis: domestic-debt interest of EGP 2,204.1bn at an 18% average. We never multiply the whole gap by 120, because the debt does not reprice all at once.'})}`;
+ renderScen(v);
+}
+function renderScen(v){
+ v=v||vals();
+ const on=SC.find(s=>s.v.shock===v.shock&&s.v.fx===v.fx&&s.v.oil===v.oil);
+ $('scnBtns').innerHTML=SC.map(s=>`<button type="button" class="sc ${s.k}" data-sc="${s.k}" aria-pressed="${on===s}"><b>${esc(t(s.t))}</b><small>${esc(t(s.d))}</small></button>`).join('');
+ $('scnRows').innerHTML=SC.map(s=>{const c=cost(Object.assign({},v,s.v));return `<tr class="${on===s?'on':''}"><td><b>${esc(t(s.t))}</b></td><td><b>${nf(c.y1)}</b></td><td>${nf(c.full)}</td><td>${nf(c.fxc)}</td><td>${tt(nf(c.oL,0)+' إلى '+nf(c.oH,0),nf(c.oL,0)+'–'+nf(c.oH,0))}</td></tr>`;}).join('');
+}
+let calcTouched=0;
+
+/* ---------- 5 report ---------- */
+const RT={ar:{title:'أثر ارتفاع أسعار الفائدة على خدمة الدين في موازنة 2026/2027',to:'نائب الوزير للسياسات المالية',from:'وحدة السياسات المالية الكلية',date:'13 ديسمبر 2026'},en:{title:'Rising interest rates and debt service in the FY2026/27 budget',to:'Deputy Minister for Fiscal Policies',from:'Macro-Fiscal Policy Unit',date:'13 Dec 2026'}};
+const MH={to:{ar:'إلى',en:'To'},from:{ar:'من',en:'From'},date:{ar:'التاريخ',en:'Date'}};
+const RS=[
+{id:'sum',n:2,b:1,h:{ar:'الملخص التنفيذي',en:'Executive summary'},c:['auction','fs43','fs89'],
+ ar:['تجاوز عائد أذون الخزانة لأجل عام 26% أواخر نوفمبر 2026، مقابل متوسط 18% تفترضه الموازنة للأذون والسندات. ووفق البيان المالي تضيف كل نقطة فوق هذا المتوسط نحو 120 مليار جنيه إلى فوائد الدين المحلي عند إعادة التسعير الكاملة، بينما يرتفع عجز العام نفسه من 4.9% إلى 5.1% من الناتج لأن الأثر يظهر تدريجيًا. نوصي بتحديث الافتراض في المراجعة نصف السنوية والبدء في إطالة آجال الإصدار.',
+  'تفترض الموازنة متوسط فائدة 18% على الأذون والسندات، لكن عائد أذون العام ارتفع فوق 26% أواخر نوفمبر 2026. وكل نقطة فوق المتوسط تعني نحو 120 مليار جنيه إضافية في فوائد الدين المحلي حين يُعاد تسعير الدين كله، أما عجز هذا العام فيرتفع من 4.9% إلى 5.1% من الناتج فقط، لأن الدين يُعاد تسعيره تدريجيًا. التوصية: تحديث الافتراض في المراجعة نصف السنوية، وإطالة آجال الإصدار.',
+  'اتسعت الفجوة بين السوق والموازنة: عائد أذون العام فوق 26% منذ أواخر نوفمبر 2026، والافتراض 18%. الأثر الكامل نحو 120 مليار جنيه لكل نقطة عند إعادة التسعير الكاملة، أما الأثر في عجز هذا العام فمحدود، من 4.9% إلى 5.1% من الناتج. المطلوب: تحديث الافتراض في المراجعة نصف السنوية، وبدء إطالة الآجال.'],
+ arx:'العائد فوق 26% مقابل 18% مفترضة؛ كل نقطة تضيف نحو 120 مليار جنيه عند إعادة التسعير الكاملة، والعجز يرتفع من 4.9% إلى 5.1% هذا العام.',
+ en:['The one-year T-bill yield passed 26% in late November 2026, against the 18% average rate on T-bills and bonds assumed in the budget. According to the Financial Statement, each point above that average adds about EGP 120bn to domestic-debt interest at full repricing, while this year’s deficit rises from 4.9% to 5.1% of GDP because the effect builds gradually. We recommend updating the assumption at the mid-year review and starting to lengthen issuance maturities.',
+  'The budget assumes an 18% average rate on T-bills and bonds, but the one-year T-bill yield rose above 26% in late November 2026. Each point above that average means about EGP 120bn more domestic-debt interest once all the debt reprices; this year’s deficit rises only from 4.9% to 5.1% of GDP, because the debt reprices gradually. Recommendation: update the assumption at the mid-year review and lengthen issuance maturities.',
+  'The gap between the market and the budget has widened: the one-year T-bill yield has been above 26% since late November 2026, against an 18% assumption. The full effect is about EGP 120bn per point at full repricing; the effect on this year’s deficit is limited, from 4.9% to 5.1% of GDP. Requested: update the assumption at the mid-year review and begin lengthening maturities.'],
+ enx:'Yields above 26% against an assumed 18%; each point adds about EGP 120bn at full repricing, and this year’s deficit rises from 4.9% to 5.1%.'},
+{id:'dev',n:3,h:{ar:'أهم التطورات الجديدة',en:'Key new developments'},c:['auction','fx','mfr'],
+ ar:['في مزاد 26 نوفمبر 2026 بلغ متوسط العائد المقبول على أذون 364 يومًا 26.351%. وأُغلق الجنيه عند نحو 54.5 للدولار في 30 نوفمبر، مقابل 47 في الموازنة. وبلغ الإنفاق على الفوائد 31.2% من الاعتماد السنوي في الربع الأول من 2026/2027، مقابل 30.3% في الفترة نفسها من العام السابق.',
+  'ثلاثة تطورات منذ إعداد الموازنة: عائد أذون 364 يومًا بلغ 26.351% في مزاد 26 نوفمبر 2026؛ والجنيه أُغلق عند نحو 54.5 للدولار في 30 نوفمبر مقابل 47 في الموازنة؛ والفوائد المنفذة في الربع الأول من 2026/2027 بلغت 31.2% من الاعتماد مقابل 30.3% قبل عام.',
+  'تحرك السوق بعيدًا عن افتراضات الموازنة: عائد أذون 364 يومًا 26.351% (مزاد 26 نوفمبر 2026)، والجنيه نحو 54.5 للدولار (30 نوفمبر) مقابل 47 مفترضة. وفي التنفيذ، بلغت الفوائد 31.2% من الاعتماد في الربع الأول من 2026/2027، أسرع قليلًا من 30.3% في العام السابق.'],
+ arx:'أذون 364 يومًا عند 26.351% (26 نوفمبر)، والجنيه نحو 54.5 مقابل 47، والفوائد 31.2% من الاعتماد في الربع الأول.',
+ en:['At the 26 November 2026 auction, the average accepted yield on 364-day bills was 26.351%. The pound closed at about 54.5 to the dollar on 30 November, against 47 in the budget. Interest spending reached 31.2% of its annual allocation in the first quarter of 2026/2027, against 30.3% in the same period a year earlier.',
+  'Three developments since the budget was prepared: the 364-day bill yield reached 26.351% at the 26 November 2026 auction; the pound closed at about 54.5 to the dollar on 30 November, against 47 in the budget; and interest paid in the first quarter of 2026/2027 reached 31.2% of the allocation, against 30.3% a year earlier.',
+  'Markets have moved away from the budget’s assumptions: the 364-day bill yield is 26.351% (26 November 2026 auction) and the pound about 54.5 to the dollar (30 November), against an assumed 47. In execution, interest reached 31.2% of its allocation in the first quarter of 2026/2027, slightly faster than 30.3% a year earlier.'],
+ enx:'364-day bills at 26.351% (26 November), the pound at about 54.5 against 47, and interest at 31.2% of its allocation in the first quarter.'},
+{id:'prev',n:4,h:{ar:'ما ورد في الدراسات والتقديرات السابقة',en:'What earlier studies and estimates said'},c:['fs43','fs89'],
+ fn:{ar:'عند التشغيل داخل الوزارة يسترجع هذا القسم أيضًا مذكرات الوزارة السابقة. هذا النموذج يقتصر على المصادر المنشورة، كما تشترط المسابقة.',en:'When run inside the Ministry, this section also retrieves the Ministry’s earlier memos. This demo is limited to published sources, as the competition requires.'},
+ ar:['قدّر البيان المالي متوسط الفائدة على الأذون والسندات في 2025/2026 بنحو 22%، وافترض 18% لعام 2026/2027، وسعر صرف 47 جنيهًا مقابل 49 في تقدير العام السابق؛ أي أن الموازنة بُنيت على توقع تراجع تكلفة الاقتراض. ونشر البيان نفسه معاملين للحساسية: كل نقطة فائدة تضيف نحو 120 مليار جنيه، وكل جنيه في سعر الصرف نحو 5 مليارات جنيه.',
+  'بُنيت الموازنة على توقع انخفاض الفائدة: من نحو 22% في تقدير 2025/2026 إلى 18% في 2026/2027، مع سعر صرف 47 جنيهًا بدل 49 في تقدير العام السابق. ويحدد البيان المالي حساسية الموازنة بمعاملين منشورين: نحو 120 مليار جنيه لكل نقطة فائدة، ونحو 5 مليارات جنيه لكل جنيه في سعر الصرف.'],
+ arx:'افترض البيان المالي تراجع الفائدة من نحو 22% إلى 18% وسعر صرف 47 بدل 49؛ ومعاملاه: 120 مليار جنيه لكل نقطة، و5 مليارات لكل جنيه.',
+ en:['The Financial Statement estimated the average rate on T-bills and bonds at about 22% in 2025/2026 and assumed 18% for 2026/2027, with an exchange rate of EGP 47 against 49 in the previous year’s estimate: the budget was built on an expected fall in borrowing costs. The same statement published two sensitivities: each rate point adds about EGP 120bn, and each pound on the exchange rate about EGP 5bn.',
+  'The budget was built on an expected fall in rates: from about 22% in the 2025/2026 estimate to 18% in 2026/2027, with an exchange rate of EGP 47 instead of 49 in the previous year’s estimate. The Financial Statement sets the budget’s sensitivity with two published coefficients: about EGP 120bn per rate point and about EGP 5bn per pound on the exchange rate.'],
+ enx:'The Financial Statement assumed rates falling from about 22% to 18% and an exchange rate of 47 instead of 49; its coefficients are EGP 120bn per point and EGP 5bn per pound.'},
+{id:'cmp',n:5,h:{ar:'مقارنة التقديرات',en:'Comparison of estimates'},c:['fs43','imf','fitch','fs89'],
+ ar:['النمو في 2026/2027: 5.4% في الموازنة، و4.4% لدى صندوق النقد، و4.7% لدى فيتش. والعجز: 4.9% لدى الوزارة بالأساس النقدي، و7.1% لدى الصندوق بأساس الاستحقاق، و5.8% لدى فيتش للحكومة العامة. الفرق في العجز يرجع إلى أساس القياس لا إلى التقدير، والفائض الأولي 5.0% متطابق لدى الوزارة والصندوق.',
+  'تتفق الجهات على نمو أبطأ من افتراض الموازنة: 5.4% في الموازنة مقابل 4.4% لدى الصندوق و4.7% لدى فيتش. أما أرقام العجز، 4.9% و7.1% و5.8%، فلا تُقارن مباشرة لأن كل جهة تقيس بأساس مختلف؛ والمقياس المشترك هو الفائض الأولي: 5.0% لدى الوزارة والصندوق.'],
+ arx:'النمو: 5.4% في الموازنة، و4.4% لدى الصندوق، و4.7% لدى فيتش. العجز يختلف بأساس القياس (4.9% و7.1% و5.8%)، والفائض الأولي 5.0% متطابق.',
+ en:['Growth in 2026/2027: 5.4% in the budget, 4.4% at the IMF and 4.7% at Fitch. The deficit: 4.9% at the Ministry on a cash basis, 7.1% at the IMF on an accrual basis and 5.8% at Fitch for general government. The deficit gap comes from the basis of measurement, not the estimate, and the 5.0% primary surplus matches at the Ministry and the IMF.',
+  'Institutions agree that growth will be slower than the budget assumes: 5.4% in the budget against 4.4% at the IMF and 4.7% at Fitch. The deficit figures, 4.9%, 7.1% and 5.8%, are not directly comparable because each uses a different basis; the common measure is the primary surplus: 5.0% at the Ministry and the IMF.'],
+ enx:'Growth: 5.4% in the budget, 4.4% at the IMF, 4.7% at Fitch. Deficits differ by basis (4.9%, 7.1%, 5.8%); the 5.0% primary surplus matches.'},
+{id:'imp',n:6,b:1,h:{ar:'التداعيات على الاقتصاد والمالية العامة',en:'Implications for the economy and public finances'},c:['fs69','fs89'],
+ ar:['تعادل الفوائد المقدرة في الموازنة نحو 60% من الإيرادات (2,419.8 مليار جنيه من 4,055 مليارًا، حسابنا)، لذلك يضغط أي ارتفاع في تكلفة الاقتراض مباشرة على الحيز المالي. ووفق جدول إعادة تسعير توضيحي تبلغ كلفة النقطة الواحدة نحو 39.2 مليار جنيه في السنة الأولى، ويضيف انخفاض الجنيه من 47 إلى 54.5 نحو 37.5 مليار جنيه إلى فوائد الدين بالعملة الأجنبية.',
+  'تستهلك الفوائد وحدها نحو 60% من الإيرادات المقدرة (2,419.8 من 4,055 مليار جنيه، حسابنا)، فالحيز المالي ضيق أمام أي ارتفاع في الفائدة. في السنة الأولى تكلف النقطة الواحدة نحو 39.2 مليار جنيه وفق جدول إعادة تسعير توضيحي، ويكلف سعر صرف 54.5 بدل 47 نحو 37.5 مليار جنيه إضافية في فوائد الدين بالعملة الأجنبية.'],
+ arx:'الفوائد نحو 60% من الإيرادات؛ النقطة تكلف نحو 39.2 مليار جنيه في السنة الأولى، والجنيه عند 54.5 يضيف نحو 37.5 مليار جنيه.',
+ en:['Budgeted interest equals about 60% of revenue (EGP 2,419.8bn out of 4,055bn, our calculation), so any rise in borrowing costs presses directly on fiscal space. Under an illustrative repricing schedule, one point costs about EGP 39.2bn in the first year, and the pound’s fall from 47 to 54.5 adds about EGP 37.5bn to interest on foreign-currency debt.',
+  'Interest alone takes about 60% of budgeted revenue (EGP 2,419.8bn of 4,055bn, our calculation), leaving little fiscal space for higher rates. In the first year one point costs about EGP 39.2bn under an illustrative repricing schedule, and an exchange rate of 54.5 instead of 47 adds about EGP 37.5bn to foreign-currency-debt interest.'],
+ enx:'Interest is about 60% of revenue; one point costs about EGP 39.2bn in year one, and the pound at 54.5 adds about EGP 37.5bn.'},
+{id:'scn',n:7,b:1,h:{ar:'السيناريوهات المحتملة',en:'Possible scenarios'},c:['fs89','imfbox'],
+ ar:['الأساس، السوق اليوم: نقطة فوق المتوسط تكلف نحو 39.2 مليار جنيه في السنة الأولى، و120 مليارًا عند إعادة التسعير الكاملة. المعاكس: نقطتان تكلفان نحو 78.4 مليار جنيه في السنة الأولى و240 مليارًا عند إعادة التسعير الكاملة، ويرتفع عجز العام إلى 5.4% من الناتج، مع برنت عند 103 دولارات كما في السيناريو السلبي لصندوق النقد. الحاد: أربع نقاط تكلف نحو 156.7 مليار جنيه في السنة الأولى.',
+  'ثلاثة سيناريوهات توضيحية: في الأساس (نقطة واحدة) تبلغ الكلفة نحو 39.2 مليار جنيه في السنة الأولى و120 مليارًا عند إعادة التسعير الكاملة؛ وفي المعاكس (نقطتان وبرنت 103 دولارات كالسيناريو السلبي للصندوق) نحو 78.4 مليارًا و240 مليارًا، مع عجز 5.4% من الناتج؛ وفي الحاد (أربع نقاط) نحو 156.7 مليار جنيه في السنة الأولى.'],
+ arx:'الأساس: 39.2 مليار جنيه في السنة الأولى. المعاكس: 78.4 مليارًا، وعجز 5.4%. الحاد: 156.7 مليارًا.',
+ en:['Base, today’s market: one point above the average costs about EGP 39.2bn in the first year and 120bn at full repricing. Adverse: two points cost about EGP 78.4bn in the first year and 240bn at full repricing, and this year’s deficit rises to 5.4% of GDP, with Brent at $103 as in the IMF downside scenario. Severe: four points cost about EGP 156.7bn in the first year.',
+  'Three illustrative scenarios: in the base case (one point) the cost is about EGP 39.2bn in the first year and 120bn at full repricing; in the adverse case (two points and Brent at $103, as in the IMF downside) about 78.4bn and 240bn, with a deficit of 5.4% of GDP; in the severe case (four points) about EGP 156.7bn in the first year.'],
+ enx:'Base: EGP 39.2bn in year one. Adverse: 78.4bn, with a 5.4% deficit. Severe: 156.7bn.'},
+{id:'risk',n:8,h:{ar:'المخاطر والفرص',en:'Risks and opportunities'},c:['bulletin','mfr'],
+ ar:['المخاطر: قِصر آجال الإصدارات الجديدة، نحو 1.1 سنة في المتوسط، يسرّع انتقال ارتفاع الفائدة إلى الموازنة، ويستحق سند دولي بقيمة 2 مليار دولار في 31 يناير 2027، ويسير الإنفاق على الفوائد أسرع قليلًا من العام السابق. الفرص: قِصر الآجال نفسه يعني أن تراجع العوائد، إن حدث مع انحسار التضخم، ينعكس على الموازنة بسرعة أيضًا.',
+  'الخطر الأكبر أن معظم الإصدارات الجديدة قصيرة الأجل (نحو 1.1 سنة في المتوسط)، فينتقل ارتفاع الفائدة سريعًا إلى الموازنة، مع استحقاق سند دولي بقيمة 2 مليار دولار في 31 يناير 2027 وتنفيذ أسرع قليلًا للفوائد. والفرصة في الاتجاه المعاكس: إذا تراجعت العوائد مع انحسار التضخم، تستفيد الموازنة سريعًا للسبب نفسه.'],
+ arx:'المخاطر: آجال قصيرة (نحو 1.1 سنة) وسند دولي بقيمة 2 مليار دولار يستحق في 31 يناير 2027. الفرصة: تراجع العوائد ينعكس سريعًا أيضًا.',
+ en:['Risks: short maturities on new issuance, about 1.1 years on average, speed up the pass-through of higher rates to the budget; a $2bn Eurobond matures on 31 January 2027; and interest spending is running slightly faster than last year. Opportunities: the same short maturities mean that if yields fall as inflation eases, the budget benefits quickly too.',
+  'The main risk is that most new issuance is short-term (about 1.1 years on average), so higher rates reach the budget quickly, alongside a $2bn Eurobond maturing on 31 January 2027 and slightly faster interest execution. The opportunity runs the other way: if yields fall as inflation eases, the budget benefits quickly for the same reason.'],
+ enx:'Risks: short maturities (about 1.1 years) and a $2bn Eurobond due on 31 January 2027. Opportunity: lower yields would also pass through quickly.'},
+{id:'gap',n:9,h:{ar:'الفجوات المعرفية',en:'Knowledge gaps'},c:['fs89','mefp'],
+ ar:['لا ينشر البيان المالي معاملًا لأثر سعر النفط، ولا مزيج آجال الأذون أو توقيت تسجيل فوائد الأذون المخصومة. كما يعادل معامل 120 مليار جنيه نحو 0.5% من الناتج، بينما يرتفع عجز العام 0.2 نقطة فقط؛ والأرجح أن الفرق يعود إلى إعادة التسعير التدريجية، ويُطلب تأكيده من الوحدة المختصة قبل الاعتماد.',
+  'ثلاث معلومات ناقصة: معامل رسمي لأثر النفط، ومزيج آجال الأذون، وتوقيت تسجيل فوائد الأذون المخصومة. وهناك فرق يحتاج تفسيرًا: معامل 120 مليار جنيه يقارب 0.5% من الناتج، لكن العجز يرتفع 0.2 نقطة فقط هذا العام، غالبًا بسبب إعادة التسعير التدريجية. نطلب التأكيد من الوحدة المختصة قبل الاعتماد.'],
+ arx:'ناقص: معامل رسمي للنفط، ومزيج آجال الأذون. ويُطلب تفسير الفرق بين 0.5% من الناتج و0.2 نقطة في العجز.',
+ en:['The Financial Statement publishes no coefficient for the oil price, nor the T-bill tenor mix or when discount-bill interest is booked. The EGP 120bn coefficient also equals about 0.5% of GDP, while this year’s deficit rises by only 0.2 points; the difference most likely reflects gradual repricing, and should be confirmed with the responsible unit before approval.',
+  'Three pieces of information are missing: an official oil coefficient, the T-bill tenor mix, and when discount-bill interest is booked. One difference needs explaining: the EGP 120bn coefficient is close to 0.5% of GDP, yet the deficit rises by only 0.2 points this year, most likely because of gradual repricing. We ask the responsible unit to confirm before approval.'],
+ enx:'Missing: an official oil coefficient and the T-bill tenor mix. The gap between 0.5% of GDP and 0.2 points on the deficit needs explaining.'},
+{id:'rec',n:10,b:1,h:{ar:'التوصيات والبدائل',en:'Recommendations and alternatives'},c:[],
+ ar:['البدائل: (أ) الإبقاء على الافتراض والمتابعة الشهرية؛ لا تكلفة الآن، مع خطر تجاوز اعتماد الفوائد. (ب) تحديث الافتراض في المراجعة نصف السنوية وتخصيص جزء من الاحتياطي العام؛ يعزز المصداقية ويقيّد الحيز المالي. (ج) إطالة آجال الإصدار تدريجيًا نحو مستهدف استراتيجية الدين؛ يخفض حساسية إعادة التسعير بتكلفة أعلى على المدى القصير. التوصية: البديل (ب) مع البدء في (ج)، وعرض الأرقام المحدثة بعد مزادات يناير 2027.',
+  'نوصي بتحديث افتراض الفائدة في المراجعة نصف السنوية مع تخصيص جزء من الاحتياطي العام (البديل ب)، والبدء في إطالة آجال الإصدار تدريجيًا (البديل ج)، على أن تُعرض الأرقام المحدثة بعد مزادات يناير 2027. أما الإبقاء على الافتراض مع المتابعة الشهرية (البديل أ) فلا يكلف شيئًا الآن لكنه يحمل خطر تجاوز اعتماد الفوائد.',
+  'التوصية المقترحة: (ب) ثم (ج)، أي تحديث افتراض الفائدة في المراجعة نصف السنوية مع جزء من الاحتياطي العام، ثم إطالة آجال الإصدار تدريجيًا نحو مستهدف استراتيجية الدين. البديل (أ)، الإبقاء والمتابعة الشهرية، أقل كلفة الآن وأعلى خطرًا. تُحدَّث الأرقام بعد مزادات يناير 2027.'],
+ arx:'التوصية: (ب) تحديث الافتراض في المراجعة نصف السنوية مع جزء من الاحتياطي، والبدء في (ج) إطالة الآجال. البديل (أ): الإبقاء والمتابعة.',
+ en:['Alternatives: (A) keep the assumption and monitor monthly; no cost now, but a risk of overrunning the interest allocation. (B) update the assumption at the mid-year review and set aside part of the general reserve; strengthens credibility, narrows fiscal space. (C) lengthen issuance maturities gradually toward the debt-strategy target; lowers repricing sensitivity at a higher short-term cost. Recommendation: option (B), starting (C), with updated figures after the January 2027 auctions.',
+  'We recommend updating the rate assumption at the mid-year review and setting aside part of the general reserve (option B), and starting to lengthen issuance maturities gradually (option C), with updated figures presented after the January 2027 auctions. Keeping the assumption and monitoring monthly (option A) costs nothing now but risks overrunning the interest allocation.',
+  'Proposed recommendation: (B) then (C): update the rate assumption at the mid-year review with part of the general reserve, then lengthen issuance maturities gradually toward the debt-strategy target. Option (A), keep and monitor monthly, costs less now and carries more risk. Figures will be updated after the January 2027 auctions.'],
+ enx:'Recommendation: (B) a mid-year update with part of the reserve, starting (C) longer maturities. Alternative (A): keep and monitor.'}
+];
+const PARTS=[{n:1,h:{ar:'عنوان الموضوع',en:'Title'},id:'top',b:1}].concat(RS.map(s=>({n:s.n,h:s.h,id:s.id,b:s.b})),[{n:11,h:{ar:'المصادر والمراجع وأرقام الصفحات',en:'Sources, references and page numbers'},id:'src',b:1}]);
+const nums=s=>(s.match(/\d+(?:[.,]\d+)*/g)||[]).map(n=>n.replace(/,/g,''));
+const ES=()=>({ver:0,short:0,rev:1,note:'',noteOpen:0,locked:0,busy:0,edited:0});
+let RST={},memoView='one',stage=0;
+const rs=id=>RST[id]||(RST[id]=ES());
+const txt=(s,l)=>{const r=rs(s.id);return r.short?s[l+'x']:s[l][r.ver]||s[l][0];};
+const numsOk=s=>['ar','en'].every(l=>{const f=new Set(nums(s[l][0]));return nums(txt(s,l)).every(n=>f.has(n));});
+const STAGE=[{ar:'مسودة',en:'Draft'},{ar:'قيد المراجعة',en:'In review'},{ar:'معتمد من المراجع',en:'Approved by reviewer'},{ar:'معتمد',en:'Approved'}];
+const inRep=s=>fmt==='full'||s.b;
+function renderDash(){
+ const K=[{l:{ar:'الفجوة',en:'Gap'},v:{ar:'8.35 نقطة',en:'8.35 pts'},u:{ar:'26.35% في السوق مقابل 18%',en:'26.35% in the market vs 18%'},s:'auction',r:1},
+ {l:{ar:'كلفة نقطة، السنة الأولى',en:'One point, year 1'},v:'39.2',u:{ar:'مليار جنيه · جدول توضيحي',en:'EGP bn · illustrative schedule'}},
+ {l:{ar:'عند إعادة التسعير الكاملة',en:'At full repricing'},v:'120',u:{ar:'مليار جنيه لكل نقطة',en:'EGP bn per point'},s:'fs89'},
+ {l:{ar:'الفوائد إلى الإيرادات',en:'Interest to revenue'},v:'59.7%',u:{ar:'في الموازنة · حسابنا',en:'Budgeted · our calculation'},s:'fs69'}];
+ $('rdash').innerHTML=`<div class="rd-h"><h2>${I('grid')}${tt('لوحة مؤشرات التقرير','Report dashboard')}</h2><button type="button" class="lnk" data-act="goto" data-to="alert">${I('alert')}<span>${tt('افتح لوحة الإنذار المبكر','Open the early-warning dashboard')}</span></button></div><div class="rd-k">${K.map(k=>`<div class="rk${k.r?' r':''}"><small>${esc(t(k.l))}</small><b>${esc(t(k.v))}</b><span>${esc(t(k.u))} ${cite(k.s)}</span></div>`).join('')}</div>`;
+}
+function renderToc(){
+ $('toc').innerHTML=`<p class="toc-h">${tt('أجزاء التقرير','Report parts')}<small>${fmt==='full'?tt('الهيكل المطلوب: 11 جزءًا','Required structure: 11 parts'):tt('موجز للقيادة: 6 أجزاء','Leadership brief: 6 parts')}</small></p><ol>${PARTS.map(p=>{const inc=fmt==='full'||p.b,r=RST[p.id];return `<li class="${inc?'':'off'}"><button type="button" data-toc="${p.id}" ${inc?'':'disabled'}><span class="tn">${p.n}</span><span>${esc(t(p.h))}</span>${r&&(r.edited||r.note)?I('edit','te'):''}</button></li>`;}).join('')}</ol>`;
+}
+function para(s,l){return `<p lang="${l}" dir="${l==='ar'?'rtl':'ltr'}">${esc(txt(s,l))} ${(s.c||[]).map(k=>cite(k,l)).join(' ')}</p>`;}
+function secHTML(s){
+ const r=rs(s.id),both=memoView==='both',O=L==='ar'?'en':'ar',dis=r.locked||r.busy?'disabled':'';
+ const H=both?esc(s.h[L])+' · <span dir="'+(O==='ar'?'rtl':'ltr')+'">'+esc(s.h[O])+'</span>':esc(t(s.h));
+ const AB=(a,ic,lab,ex)=>`<button type="button" data-a="${a}" data-k="${s.id}" aria-label="${esc(lab)}" title="${esc(lab)}"${ex}>${I(ic)}<span class="al">${esc(lab)}</span></button>`;
+ const acts=`<div class="acts">${AB('reph','pen',tt('إعادة صياغة','Rephrase'),` ${dis} aria-pressed="${r.ver===1&&!r.short}"`)}${AB('short',r.short?'expand':'shorten',r.short?tt('النص الكامل','Full text'):tt('اختصار','Shorten'),` ${dis} aria-pressed="${!!r.short}"`)}${AB('note','note',tt('ملاحظة','Note'),` ${dis}`)}${AB('regen','spark',tt('إعادة توليد','Regenerate'),` ${dis}`)}${AB('lock',r.locked?'lock':'unlock',r.locked?tt('مقفل','Locked'):tt('قفل','Lock'),` aria-pressed="${!!r.locked}" ${r.busy?'disabled':''}`)}</div>`;
+ let body=r.busy?`<p class="busy"><span class="spin"></span>${tt('يعيد توليد هذا القسم من الأدلة نفسها…','Regenerating this section from the same evidence…')}</p>`:(both?`<div class="cols">${para(s,L)}${para(s,O)}</div>`:para(s,L));
+ const tags=[];if(r.rev>1)tags.push(tt('أُعيد توليده · الإصدار '+r.rev,'Regenerated · version '+r.rev));if(r.ver===1&&!r.short)tags.push(tt('صياغة بديلة','Alternative wording'));if(r.short)tags.push(tt('مختصر','Shortened'));
+ const badge=!r.busy&&r.edited?`<span class="badge">${I('check')}${tags.map(esc).join(' · ')}${tags.length?' · ':''}${numsOk(s)?tt('مدقق الأرقام: الأرقام نفسها، وبقية الأقسام لم تتغير','Number checker: same numbers; other sections unchanged'):tt('مدقق الأرقام: رقم غير مطابق','Number checker: a number does not match')}</span>`:'';
+ const note=r.noteOpen?`<div class="nbox"><label for="nt-${s.id}">${tt('ملاحظة المحلل على هذا القسم','Analyst’s note on this section')}</label><textarea id="nt-${s.id}" maxlength="300" rows="2">${esc(r.note)}</textarea><div class="row"><button type="button" class="btn p" data-a="nsave" data-k="${s.id}">${tt('حفظ الملاحظة','Save note')}</button><button type="button" class="btn" data-a="ncancel" data-k="${s.id}">${tt('إلغاء','Cancel')}</button></div></div>`:r.note?`<div class="nshow">${I('note')}<div><b>${tt('ملاحظة المحلل','Analyst’s note')}</b><p>${esc(r.note)}</p></div><button type="button" class="x" data-a="ndel" data-k="${s.id}" aria-label="${tt('حذف الملاحظة','Delete note')}">${I('x')}</button></div>`:'';
+ const fn=s.fn?`<p class="sfn">${I('info')}${esc(t(s.fn))}</p>`:'';
+ return `<section class="sec${r.locked?' locked':''}" id="sec-${s.id}"><header><h3><span class="pn">${s.n}</span>${H}</h3>${acts}</header>${body}${fn}${badge}${note}</section>`;
+}
+function renderReport(){
+ qa('#segMemo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===memoView));
+ qa('#segFmt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===fmt));
+ const both=memoView==='both',O=L==='ar'?'en':'ar',d=RT[L],secs=RS.filter(inRep);
+ const used=[...new Set(secs.flatMap(s=>s.c||[]))];const docs=new Set(used.map(k=>S[k].u)).size;
+ $('paper').innerHTML=`<div class="ph" id="sec-top"><div class="ph-k"><span><span class="pn">1</span>${fmt==='full'?tt('تقرير تحليلي · للاستخدام الداخلي (مثال)','Analytical report · for internal use (example)'):tt('موجز للقيادة · للاستخدام الداخلي (مثال)','Leadership brief · for internal use (example)')}</span><span class="st ${stage>=3?'ok':'a'}">${esc(t(STAGE[stage]))}</span></div>
+ <h2>${both?`${esc(RT[L].title)}<br><span dir="${O==='ar'?'rtl':'ltr'}" class="alt">${esc(RT[O].title)}</span>`:esc(d.title)}</h2>
+ <dl><dt>${t(MH.to)}</dt><dd>${esc(d.to)}</dd><dt>${t(MH.from)}</dt><dd>${esc(d.from)}</dd><dt>${t(MH.date)}</dt><dd>${esc(d.date)}</dd></dl>
+ <p class="ph-m">${tt(`${used.length} ${used.length>10?'مرجعًا':'مراجع'} من ${docs} مستندات منشورة · اطُّلع عليها 2 ديسمبر 2026 · العربية والإنجليزية متطابقتان`,`${used.length} references to ${docs} published documents · accessed 2 Dec 2026 · Arabic and English match`)}</p></div>`+
+ secs.map(secHTML).join('')+
+ `<section class="sec srcs" id="sec-src"><header><h3><span class="pn">11</span>${tt('المصادر والمراجع وأرقام الصفحات','Sources, references and page numbers')}</h3><span class="tag il">${tt('يُولَّد تلقائيًا من الاستشهادات','Generated from the citations')}</span></header><ol>${used.map(k=>`<li><b>${esc(t(S[k].t))}</b> · ${esc(t(S[k].m))} · ${tt('اطُّلع عليه 2 ديسمبر 2026','accessed 2 Dec 2026')} ${cite(k)}</li>`).join('')}</ol></section>`;
+ renderDash();renderToc();spot();
+}
+function sAct(a,id,el){
+ const s=RS.find(x=>x.id===id),r=rs(id),he=s.h.en,h=s.h.ar;
+ if(a==='reph'){r.short=0;r.ver=r.ver===1?0:1;r.edited=1;log('an',r.ver===1?{ar:'إعادة صياغة قسم «'+h+'» مع بقاء الأرقام',en:'Rephrased “'+he+'”, numbers unchanged'}:{ar:'استعادة الصياغة الأصلية لقسم «'+h+'»',en:'Restored the original wording of “'+he+'”'});C('report');}
+ else if(a==='short'){r.short=r.short?0:1;r.edited=1;log('an',r.short?{ar:'اختصار قسم «'+h+'» مع بقاء الأرقام',en:'Shortened “'+he+'”, numbers unchanged'}:{ar:'استعادة النص الكامل لقسم «'+h+'»',en:'Restored the full text of “'+he+'”'});C('report');}
+ else if(a==='regen'){r.busy=1;renderReport();const fin=()=>{r.busy=0;r.short=0;r.ver=s.ar[2]?(r.ver===2?0:2):(r.ver===0?1:0);r.rev++;r.edited=1;renderReport();log('an',{ar:'إعادة توليد قسم «'+h+'» (الإصدار '+r.rev+')؛ بقية الأقسام لم تتغير',en:'Regenerated “'+he+'” (version '+r.rev+'); other sections unchanged'});C('report');refocus(a,id);};reduce?fin():setTimeout(fin,800);return;}
+ else if(a==='lock'){r.locked=r.locked?0:1;r.noteOpen=0;log('an',r.locked?{ar:'قفل قسم «'+h+'»',en:'Locked “'+he+'”'}:{ar:'فك قفل قسم «'+h+'»',en:'Unlocked “'+he+'”'});}
+ else if(a==='note'){r.noteOpen=1;renderReport();const ta=$('nt-'+id);if(ta)ta.focus();return;}
+ else if(a==='ncancel'){r.noteOpen=0;}
+ else if(a==='nsave'){const v=($('nt-'+id)||{value:''}).value.trim().slice(0,300);r.noteOpen=0;r.note=v;if(v){log('an',{ar:'إضافة ملاحظة على قسم «'+h+'»',en:'Added a note to “'+he+'”'});C('report');}}
+ else if(a==='ndel'){r.note='';log('an',{ar:'حذف ملاحظة من قسم «'+h+'»',en:'Deleted a note from “'+he+'”'},1);}
+ renderReport();refocus(a,id);
+}
+function refocus(a,id){const m={nsave:'note',ncancel:'note',ndel:'note'};const e=document.querySelector(`#sec-${id} [data-a="${m[a]||a}"]`);if(e&&!e.disabled)e.focus({preventScroll:true});}
+
+/* ---------- 6 approval ---------- */
+const ROLES=[{r:{ar:'المحلل',en:'Analyst'},n:'an'},{r:{ar:'المراجع',en:'Reviewer'},n:'rv'},{r:{ar:'المعتمد',en:'Approver'},n:'ap'}];
+const ACT=[{ar:'إرسال للمراجعة',en:'Send for review'},{ar:'اعتماد المراجع',en:'Reviewer approves'},{ar:'الاعتماد النهائي',en:'Final approval'},{ar:'تم الاعتماد',en:'Approved'}];
+function renderApproval(){
+ $('chain').innerHTML=ROLES.map((x,j)=>`<li class="ch ${stage>j?'ok':stage===j?'cur':''}"><span class="c">${stage>j?I('check'):j+1}</span><div><b>${esc(t(x.r))}</b><small>${esc(t(WHO[x.n]))}</small><em>${stage>j?tt('تم','Done'):stage===j?tt('بانتظار هذه الخطوة','Waiting for this step'):tt('لاحقًا','Later')}</em></div></li>`).join('');
+ $('advance').innerHTML=(stage>=3?I('check'):I('stamp'))+esc(t(ACT[stage]));$('advance').disabled=stage>=3;
+ $('win').hidden=stage<3;
+}
+
+/* ---------- shell ---------- */
+function renderNav(){
+ $('snList').innerHTML=STEPS.map((s,i)=>`<button type="button" class="sn${done[i]?' ok':''}" data-act="goto" data-to="${s.id}"${view===s.id?' aria-current="step"':''}><span class="c">${done[i]?I('check'):i+1}</span><span><b>${esc(t(s.t))}</b><small>${esc(t(s.q))}</small></span></button>`).join('');
+ const cur=document.querySelector('.sn[aria-current]');if(cur&&innerWidth<=980)cur.scrollIntoView({inline:'center',block:'nearest'});
+}
+
+function renderGuide(){
+ const i=idx(),on=mode==='tour'&&i>=0;$('guide').hidden=!on;if(!on)return;const s=STEPS[i];
+ $('gK').innerHTML=`<span class="g-n">${tt(`الخطوة ${i+1} من ${N}`,`Step ${i+1} of ${N}`)}</span><b>${esc(t(s.t))}</b>`;
+ $('gSee').innerHTML=rich(s.see);
+ const g=$('gTry');g.className='g-try'+(done[i]?' ok':' cur');
+ const nx=i<N-1?tt('التالي: ','Next: ')+t(STEPS[i+1].t):tt('إنهاء الجولة','Finish the tour');
+ g.innerHTML=done[i]?`${I('check')}<span class="gt"><b>${tt('أحسنت.','Nicely done.')}</b> ${rich(s.ok)}</span><button type="button" class="btn p g-next" data-act="next">${esc(nx)}${I('chevL','flipx')}</button>`:`<span class="tk0"></span><span class="gt"><b>${tt('مهمتك:','Your task:')}</b> ${rich(s.try)}</span>`;
+}
+function renderKicks(){qa('.view[data-v]').forEach(sec=>{const n=IDS.indexOf(sec.dataset.v),k=sec.querySelector('.kn');if(k&&n>=0)k.textContent=n+1;});}
+function renderPull(){qa('.view[data-v]').forEach(sec=>{const s=STEPS[IDS.indexOf(sec.dataset.v)];const p=sec.querySelector('.pull');if(!s||!p)return;p.innerHTML=`<p><b>${tt('ما تراه:','What you see:')}</b> ${rich(s.see)}</p><p><b>${tt('جرّب:','Try:')}</b> ${rich(s.try)}</p>`;});}
+function renderWizard(){
+ const i=idx(),on=mode==='tour'&&i>=0;$('wz').hidden=!on;if(!on)return;
+ $('dots').innerHTML=STEPS.map((s,j)=>`<i class="${j===i?'c':done[j]?'ok':j<i?'p':''}"></i>`).join('');
+ $('wzT').textContent=tt(`الخطوة ${i+1} من ${N} · ${t(STEPS[i].t)}`,`Step ${i+1} of ${N} · ${t(STEPS[i].t)}`);
+ $('backT').textContent=i===0?tt('البداية','Start'):tt('السابق','Back');
+ $('fwdT').textContent=i<N-1?tt('التالي: ','Next: ')+t(STEPS[i+1].t):tt('إنهاء الجولة','Finish the tour');
+ $('fwd').classList.toggle('ready',!!done[i]);
+}
+function renderMode(){
+ const m=$('modeBox');D.classList.toggle('tour',mode==='tour');
+ if(view==='welcome'||view==='done'||!mode){m.innerHTML='';return;}
+ m.innerHTML=mode==='tour'?`<span class="pill">${I('route')}<span>${tt('جولة موجهة','Guided tour')}</span></span><button type="button" class="lnk" data-act="endtour">${I('x')}<span>${tt('إنهاء الجولة','Exit tour')}</span></button>`
+ :`<span class="pill free">${I('compass')}<span>${tt('استكشاف حر','Exploring')}</span></span><button type="button" class="lnk" data-act="tour">${I('play')}<span>${tt('ابدأ الجولة الموجهة','Start the guided tour')}</span></button>`;
+}
+function spot(){
+ qa('.spot').forEach(e=>{e.classList.remove('spot');delete e.dataset.hint;});
+ const i=idx();if(mode!=='tour'||i<0||done[i])return;
+ const e=document.querySelector(`.view[data-v="${view}"] ${STEPS[i].spot}`);
+ if(e&&!e.disabled){e.classList.add('spot');e.dataset.hint=t(STEPS[i].hint);}
+}
+function complete(i){if(done[i])return;done[i]=1;renderNav();renderGuide();renderWizard();spot();}
+function labels(){
+ qa('[data-l]').forEach(e=>{const p=e.dataset.l.split('|');const v=L==='ar'?p[0]:p[1];e.setAttribute('aria-label',v);if(e.tagName==='BUTTON')e.title=v;});
+ qa('#segLang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===L));
+ qa('#segSkin button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(D.dataset.skin||'light')));
+ document.title=tt('بوصلة القرار · نموذج تجريبي','Decision Compass · Interactive demo');
+}
+function renderAll(){renderKicks();renderAsk();renderAlert();renderLedger();renderCalc();renderReport();renderApproval();renderLog();renderPull();renderNav();renderGuide();renderWizard();renderMode();labels();spot();}
+
+function go(v,nofocus){
+ if(v!=='welcome'&&v!=='done'&&!IDS.includes(v))v='welcome';
+ view=v;qa('.view').forEach(s=>s.hidden=s.dataset.v!==v);
+ D.classList.toggle('is-welcome',v==='welcome');
+ hideTip();renderNav();renderGuide();renderWizard();renderMode();spot();
+ try{history.replaceState(null,'','#'+v);}catch(e){}
+ $('main').scrollTop=0;
+ if(!nofocus){const h=document.querySelector(`.view[data-v="${v}"] h1`);if(h)h.focus({preventScroll:true});}
+ reveal();
+}
+function reveal(){const i=idx();if(mode!=='tour'||i<0||done[i])return;setTimeout(()=>{const e=document.querySelector('.spot'),mn=$('main'),g=$('guide');if(!e)return;const sticky=getComputedStyle(g).position==='sticky';const b=mn.getBoundingClientRect(),top=(sticky?g.getBoundingClientRect().bottom:b.top)+16,bot=b.bottom-20;const box=e.closest('.sec')||e;let r=box.getBoundingClientRect();if(r.height>bot-top)r=e.getBoundingClientRect();let d=0;if(r.bottom>bot)d=r.bottom-bot;else if(r.top<top)d=r.top-top;if(d)mn.scrollBy({top:d,behavior:'auto'});},80);}
+function startTour(){mode='tour';closeDlgs();go(IDS[0]);}
+function restart(){done.fill(0);RST={};stage=0;memoView='one';fmt='full';lk=0;calcTouched=0;topic='rate';qEdited=false;uploaded=0;built=0;pipeN=-1;clearInterval(pipeT);CI.forEach(k=>$(k).value=DEF[k]);renderAll();log('an',{ar:'إعادة الجولة من البداية (السجل لا يُمسح)',en:'Restarted the tour (the log is never cleared)'},1);startTour();}
+
+/* ---------- tooltips & dialogs ---------- */
+const tip=$('tip');let tipFor=null;
+function showTip(btn){const g=G[btn.dataset.g];if(!g)return;$('tipT').textContent=t(g.t);$('tipD').textContent=t(g.d);tip.hidden=false;tipFor=btn;
+ const r=btn.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=L==='ar'?r.right-w:r.left;x=Math.max(12,Math.min(innerWidth-w-12,x));let y=r.bottom+8;if(y+h>innerHeight-12)y=Math.max(12,r.top-h-8);tip.style.left=x+'px';tip.style.top=y+'px';btn.setAttribute('aria-describedby','tip');}
+function hideTip(){if(tipFor){tipFor.removeAttribute('aria-describedby');tipFor=null;}tip.hidden=true;}
+function openDlg(d){try{d.showModal();}catch(e){d.setAttribute('open','');}}
+function stopVideo(){const v=$('vid');if(v&&!v.paused)v.pause();}
+function openVideo(){if(!$('vidDlg').dataset.w){$('vidDlg').dataset.w=1;$('vidDlg').addEventListener('close',stopVideo);}const d=$('vidDlg'),v=$('vid');openDlg(d);[...v.textTracks].forEach(k=>k.mode=k.language===L?'showing':'disabled');try{v.currentTime=0;}catch(e){}const pr=v.play();if(pr)pr.catch(()=>{});}
+function closeDlgs(){qa('dialog').forEach(d=>{if(d.open)try{d.close();}catch(e){d.removeAttribute('open');}});}
+function openSource(k){const s=S[k];if(!s)return;$('sT').textContent=t(s.t);$('sM').textContent=t(s.m);$('sQ').textContent=t(s.q);$('sU').href=s.u;openDlg($('srcDlg'));log('an',{ar:'فتح مصدر: '+s.t.ar+' ('+s.m.ar.split('·').pop().trim()+')',en:'Opened a source: '+s.t.en+' ('+s.m.en.split('·').pop().trim()+')'},1);
+ if(view==='alert')C('alert');}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const term=e.target.closest('.term');if(term){e.preventDefault();if(tipFor===term)hideTip();else showTip(term);return;}
+ if(!e.target.closest('#tip'))hideTip();
+ const c=e.target.closest('.cite');if(c){openSource(c.dataset.s);return;}
+ const b=e.target.closest('[data-act]');
+ if(b){const a=b.dataset.act;
+  if(a==='tour')startTour();
+  else if(a==='free'){mode='free';closeDlgs();go(view==='welcome'||view==='done'?IDS[0]:view);}
+  else if(a==='endtour'){mode='free';go(view,1);}
+  else if(a==='home'){go('welcome');}
+  else if(a==='help')openDlg($('helpDlg'));
+  else if(a==='video')openVideo();
+  else if(a==='close')closeDlgs();
+  else if(a==='goto'){if(!mode)mode='free';go(b.dataset.to);}
+  else if(a==='next'){const i=idx();if(i<N-1)go(IDS[i+1]);else go('done');}
+  else if(a==='back'){const i=idx();go(i>0?IDS[i-1]:'welcome');}
+  else if(a==='restart')restart();
+  else if(a==='pull'){const p=b.closest('.sh').querySelector('.pull');p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden);}
+  return;}
+ const tp=e.target.closest('[data-tp]');if(tp){const k=tp.dataset.tp;if(k!==topic){topic=k;qEdited=false;renderAsk();log('an',{ar:'اختيار موضوع: '+TOP.find(x=>x.k===k).t.ar,en:'Picked a topic: '+TOP.find(x=>x.k===k).t.en},1);}const f=document.querySelector(`#topics [data-tp="${k}"]`);if(f&&tp.closest('#tNote'))f.focus();return;}
+ if(e.target.closest('#buildBtn')){build();return;}
+ if(e.target.closest('#upBtn')){if(!uploaded){uploaded=1;renderAsk();log('an',{ar:'رفع تقرير إلى المكتبة (محاكاة، لم يُرسل أي ملف)',en:'Uploaded a report to the library (simulated; no file was sent)'});}return;}
+ const of=e.target.closest('#optFmt button,#segFmt button');if(of){if(fmt!==of.dataset.v){fmt=of.dataset.v;renderAsk();renderReport();log('an',fmt==='brief'?{ar:'اختيار شكل التقرير: موجز للقيادة',en:'Chose the report format: leadership brief'}:{ar:'اختيار شكل التقرير: تقرير كامل',en:'Chose the report format: full report'},1);}return;}
+ const sc=e.target.closest('[data-sc]');if(sc){const p=SC.find(x=>x.k===sc.dataset.sc);['shock','fx','oil'].forEach(k=>$(k).value=p.v[k]);renderCalc();log('an',{ar:'اختيار سيناريو: '+p.t.ar,en:'Chose a scenario: '+p.t.en},1);if(p.k!=='base')C('impact');return;}
+ const li=e.target.closest('[data-li]');if(li){lk=+li.dataset.li;renderLedger();log('an',{ar:'عرض التقديرات: '+LG[lk].k.ar,en:'Viewed estimates: '+LG[lk].k.en},1);if(LG[lk].tm)C('evidence');return;}
+ const tc=e.target.closest('[data-toc]');if(tc){const el=$('sec-'+tc.dataset.toc);if(el){el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200);}return;}
+ const ma=e.target.closest('#paper [data-a]');if(ma){sAct(ma.dataset.a,ma.dataset.k,ma);return;}
+ const mv=e.target.closest('#segMemo button');if(mv){if(memoView!==mv.dataset.v){memoView=mv.dataset.v;renderReport();log('an',memoView==='both'?{ar:'عرض النسختين العربية والإنجليزية جنبًا إلى جنب',en:'Viewed the Arabic and English versions side by side'}:{ar:'عرض التقرير بلغة الواجهة',en:'Viewed the report in the interface language'},1);}return;}
+ const lg=e.target.closest('#segLang button');if(lg){if(lg.dataset.v!==L)setLang(lg.dataset.v);return;}
+ const sk=e.target.closest('#segSkin button');if(sk){setSkin(sk.dataset.v);return;}
+});
+$('qIn').addEventListener('input',()=>{qEdited=true;});
+$('qIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();build();}});
+$('advance').addEventListener('click',()=>{if(stage>=3)return;log(ROLES[stage].n,{ar:ACT[stage].ar+': تقرير «الفائدة وخدمة الدين»',en:ACT[stage].en+': report “Interest rates and debt service”'});stage++;renderApproval();renderReport();if(stage>=3)C('approve');});
+CI.forEach(k=>{$(k).addEventListener('input',()=>{renderCalc();if(k==='shock'&&+$(k).value!==DEF.shock)C('impact');});
+ $(k).addEventListener('change',()=>{const v=+$(k).value;log('an',{ar:'تعديل الحاسبة: '+CL[k].ar+' = '+unitAr(k,v),en:'Changed the calculator: '+CL[k].en+' = '+unitEn(k,v)},1);});});
+const unitAr=(k,v)=>k==='shock'?nf(v,2)+' نقطة':k==='fx'?nf(v)+' جنيه':k==='oil'?v+' دولارًا':v+'%';
+const unitEn=(k,v)=>k==='shock'?nf(v,2)+' pt':k==='fx'?'EGP '+nf(v):k==='oil'?'$'+v:v+'%';
+$('reset').addEventListener('click',()=>{CI.forEach(k=>$(k).value=DEF[k]);renderCalc();log('an',{ar:'إعادة ضبط الحاسبة على القيم الافتراضية',en:'Reset the calculator to its defaults'});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!tip.hidden){hideTip();e.preventDefault();}}});
+addEventListener('resize',hideTip);$('main').addEventListener('scroll',hideTip,{passive:true});
+
+function setLang(l){L=l;D.lang=l;D.dir=l==='ar'?'rtl':'ltr';st.set('dcd-lang',l);renderAll();}
+function setSkin(s){D.dataset.skin=s;st.set('dcd-skin',s);labels();}
+
+/* ---------- start ---------- */
+renderAll();
+const h=location.hash.slice(1);
+if(IDS.includes(h)||h==='done'){mode='free';go(h,1);}else go('welcome',1);
+}
+
+</script>
+</body>
+</html>
